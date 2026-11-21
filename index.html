@@ -2,845 +2,387 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jbre — Fullstack &amp; App Developer</title>
-<meta name="description" content="Fullstack and app developer working across React Native, Flutter, Python and the APIs that connect them.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F12'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='%23E8A33D' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jbre, app and backend developer</title>
+<meta name="description" content="Full-stack developer working in React Native, Flutter and Python.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F3F1" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jbre, app and backend developer">
+<meta property="og:description" content="Full-stack developer working in React Native, Flutter and Python.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jbre","jobTitle":"App and backend developer","email":"mailto:contact@jbre.dev","sameAs":["https://github.com/Unq0de"],"knowsAbout":["React Native","Flutter","Python","Django","REST APIs","PostgreSQL"]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0C0E'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FF4D2E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg: #0D0F12;
-    --bg-alt: #15181D;
-    --bg-raised: #1B1F26;
-    --border: #262B33;
-    --border-soft: #1E222A;
-    --text: #E7E9EC;
-    --text-muted: #99A1AE;
-    --accent: #E8A33D;
-    --accent-contrast: #0D0F12;
-    --accent-blue: #5FA8D3;
-    --accent-rose: #D97AA0;
-    --font-head: 'JetBrains Mono', ui-monospace, monospace;
-    --font-body: 'IBM Plex Mono', ui-monospace, monospace;
-    --radius: 6px;
-    --maxw: 1080px;
-  }
-  html[data-theme="light"]{
-    --bg: #F1F3F1;
-    --bg-alt: #FFFFFF;
-    --bg-raised: #E7EAE7;
-    --border: #D7DBD7;
-    --border-soft: #E2E5E2;
-    --text: #14171A;
-    --text-muted: #545E5A;
-    --accent: #9A5F12;
-    --accent-contrast: #FFFFFF;
-    --accent-blue: #2A5F91;
-    --accent-rose: #9C3D63;
-  }
+:root{--card:#F1F1EE;--card-ink:#0B0C0E;--card-mute:#6B6E76;--bg:#0B0C0E;--panel:#14161A;--ink:#F1F1EE;--muted:#8D9098;--line:#24272D;--hot:#FF4D2E;--dot:#2B2E35;--sans:'Sora',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--pad:clamp(20px,4vw,56px)}
+@media (prefers-color-scheme:light){:root{--card:#101114;--card-ink:#F3F3F1;--card-mute:#9A9DA5;--bg:#F3F3F1;--panel:#FFFFFF;--ink:#101114;--muted:#666A72;--line:#DDDDD8;--hot:#E3361A;--dot:#CFCFCA}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}p{margin:0}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+::selection{background:var(--hot);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:13px}
 
-  *,*::before,*::after{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior: auto; }
-    *,*::before,*::after{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-  }
+header.nav{position:fixed;inset:0 0 auto;z-index:20;padding:18px 0;mix-blend-mode:normal}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:15px}
+.nav nav{display:flex;gap:26px}
+.nav nav a{color:var(--muted);transition:color .15s}.nav nav a:hover{color:var(--ink)}
 
-  body{
-    margin:0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 15.5px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color .2s ease, color .2s ease;
-    overflow-x: hidden;
-  }
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+#dots{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.5fr 1fr;gap:var(--pad);align-items:center;padding-top:96px;padding-bottom:64px;pointer-events:none}
+.hero a,.hero button{pointer-events:auto}
+h1{margin:0;font-weight:800;font-size:clamp(44px,8vw,112px);line-height:.95;letter-spacing:-.05em}
+h1 span{background:linear-gradient(100deg,var(--hot),#FF9A3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:28px;max-width:30em;color:var(--muted);font-size:clamp(17px,1.6vw,20px)}
+.status{margin-top:28px;display:inline-flex;gap:10px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:100px;background:color-mix(in srgb,var(--bg) 80%,transparent);font-size:14px}
+.status i{width:8px;height:8px;border-radius:50%;background:#2FD07A;box-shadow:0 0 0 4px rgba(47,208,122,.18)}
+.ascii{font:500 clamp(8px,1.05vw,12px)/1.05 var(--mono);white-space:pre;color:var(--hot);text-align:right;user-select:none;margin:0;justify-self:end}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.ascii{justify-self:start;text-align:left;font-size:9px}}
 
-  body.menu-open{ overflow: hidden; }
+section.blk{padding:clamp(72px,10vw,128px) 0 0}
+h2{margin:0 0 32px;font-weight:800;font-size:clamp(30px,4.4vw,54px);letter-spacing:-.04em;line-height:1}
+h2 small{font:400 14px var(--mono);color:var(--muted);letter-spacing:0;margin-left:12px;vertical-align:middle}
 
-  body::before{
-    content:"";
-    position: fixed;
-    inset: 0;
-    background-image: radial-gradient(circle, rgba(127,133,143,0.10) 1px, transparent 1px);
-    background-size: 26px 26px;
-    pointer-events: none;
-    z-index: 0;
-  }
+/* work index: bare ink rows, preview floats beside cursor */
+.index{position:relative}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:28px 0;border-top:1px solid var(--line);outline-offset:-2px}
+.index .row:last-of-type{border-bottom:1px solid var(--line)}
+.row h3{margin:0;font-weight:800;font-size:clamp(30px,5.2vw,64px);line-height:1;letter-spacing:-.035em;transition:opacity .2s}
+.row .yr{font-weight:500;color:var(--muted);font-size:16px;padding-top:.7em}
+.row .what{grid-column:1 / -1;max-width:36em;color:var(--muted);margin-top:10px}
+.row .go{grid-column:1 / -1;font-weight:700;font-size:16px;margin-top:6px}
+.row .go span{display:inline-block;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.row:hover .go span,.row:focus-visible .go span{transform:translateX(6px)}
+.index.dim .row:not(.on) h3{opacity:.22}
 
-  a{ color: inherit; }
-  h1,h2,h3{ font-family: var(--font-head); font-weight: 700; margin: 0; letter-spacing: -0.01em; }
-  p{ margin: 0; }
-  ul{ margin:0; padding:0; }
-  ::selection{ background: var(--accent); color: var(--accent-contrast); }
-  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.float{position:absolute;left:0;top:0;width:300px;background:var(--card);color:var(--card-ink);border-radius:10px;padding:18px;pointer-events:none;z-index:5;opacity:0;transform:scale(.96);transition:opacity .2s,transform .2s;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);will-change:translate}
+.float.show{opacity:1;transform:scale(1)}
+.float .pv{display:none}
+.float .pv.on{display:block}
+.float b{display:block;font-size:14px;margin-bottom:12px}
+.float li{list-style:none;font-size:14px;line-height:1.35;padding:7px 0;border-top:1px solid rgba(128,128,128,.28);color:var(--card-ink)}
+.float ul{margin:0;padding:0}
+.float small{display:block;margin-top:12px;color:var(--card-mute);font-size:13px}
+@media (hover:none){.float{display:none}}
 
-  .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
-  .eyebrow{ font-family: var(--font-head); font-size: 13px; color: var(--accent-blue); margin: 0 0 10px 0; }
-  .tag{
-    font-family: var(--font-head);
-    font-size: 12.5px;
-    color: var(--text-muted);
-    background: var(--bg-raised);
-    border: 1px solid var(--border);
-    padding: 4px 10px;
-    border-radius: var(--radius);
-    display: inline-block;
-    transition: background-color .2s ease, border-color .15s ease, color .15s ease;
-  }
-  button.tag{ font-family: var(--font-head); cursor: pointer; }
-  button.tag:hover{ border-color: var(--accent-blue); color: var(--text); }
-  .tag-learning{ border-style: dashed; color: var(--accent-blue); }
 
-  /* ---------- NAV ---------- */
-  header.nav{
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: rgba(13,15,18,0.82);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border-soft);
-    transition: background-color .2s ease, border-color .2s ease;
-  }
-  html[data-theme="light"] header.nav{ background: rgba(241,243,241,0.86); }
-  .nav-inner{
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 16px 24px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-  }
-  .logo{
-    font-family: var(--font-head);
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--text);
-    text-decoration: none;
-    margin-right: auto;
-  }
-  .logo span{ color: var(--accent); }
-  .nav-links-wrap{ position: relative; }
-  .nav-links{
-    display: flex;
-    gap: 28px;
-    list-style: none;
-    font-family: var(--font-head);
-    font-size: 14px;
-  }
-  .nav-links a{
-    text-decoration: none;
-    color: var(--text-muted);
-    transition: color .15s ease;
-  }
-  .nav-links a:hover, .nav-links a.active{ color: var(--text); }
-  .nav-underline{
-    position: absolute;
-    bottom: -6px;
-    height: 2px;
-    width: 0;
-    left: 0;
-    background: var(--accent);
-    transition: left .25s ease, width .25s ease, opacity .2s ease;
-    opacity: 0;
-  }
-  .right-actions{ display:flex; align-items:center; gap: 12px; }
-  .theme-toggle{
-    display:flex; align-items:center; justify-content:center;
-    width: 32px; height: 32px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-raised);
-    cursor: pointer;
-    color: var(--text-muted);
-    transition: color .15s ease, border-color .15s ease, background-color .2s ease;
-    flex-shrink: 0;
-  }
-  .theme-toggle:hover{ color: var(--text); border-color: var(--accent-blue); }
-  .theme-toggle:active svg{ transform: scale(0.85) rotate(20deg); }
-  .theme-toggle svg{ width: 15px; height: 15px; transition: transform .15s ease; }
-  .icon-moon{ display: block; } .icon-sun{ display: none; }
-  html[data-theme="light"] .icon-moon{ display: none; } html[data-theme="light"] .icon-sun{ display: block; }
-  .nav-cta{
-    font-family: var(--font-head);
-    font-size: 13.5px;
-    text-decoration: none;
-    color: var(--accent-contrast);
-    background: var(--accent);
-    padding: 8px 14px;
-    border-radius: var(--radius);
-    font-weight: 600;
-    white-space: nowrap;
-    transition: background-color .2s ease, transform .15s ease;
-  }
-  .nav-cta:hover{ transform: translateY(-1px); }
+/* gallery: adapted from 21st "Portfolio Gallery" (isaiahbjork) */
+.gal-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+.pill{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:100px;font-weight:700;font-size:16px}
+.pill span{transition:transform .25s}.pill:hover span{transform:translateX(4px)}
+.gal{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fan{display:flex;justify-content:center;align-items:flex-end;height:380px;padding-top:150px;margin-bottom:-140px}
+.g{flex:none;width:340px;margin-left:-250px;z-index:var(--z);transform:perspective(5000px) rotateY(-45deg) translateY(calc(var(--y)*1px));transition:transform .2s cubic-bezier(.25,.1,.25,1)}
+.g:first-child{margin-left:0}
+.fan:has(.g:hover) .g,.fan:has(.g:focus-visible) .g{--y:0}
+.fan .g:hover,.fan .g:focus-visible{--y:-120;outline:0}
+.card{display:block;aspect-ratio:16/9;border-radius:8px;background:var(--card);color:var(--card-ink);padding:20px;text-decoration:none;box-shadow:rgba(0,0,0,.01) .8px 0 .8px,rgba(0,0,0,.03) 2.4px 0 2.4px,rgba(0,0,0,.08) 6.4px 0 6.4px,rgba(0,0,0,.25) 20px 0 20px;transition:scale .3s;overflow:hidden}
+.g:hover .card{scale:1.05}
+.card b{display:block;font-weight:800;font-size:22px;letter-spacing:-.03em;line-height:1.1}
+.card small{display:block;margin-top:8px;font-size:14px;color:var(--card-mute);max-width:12em}
+.card.slot{background:transparent;color:var(--muted);border:1.5px dashed var(--muted);box-shadow:none}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+.mq{display:none;overflow:hidden;padding:12px 0}
+.mq .track{display:flex;gap:16px;width:max-content;animation:marquee 30s linear infinite}
+.mq:hover .track{animation-play-state:paused}
+.mq .card{width:260px}
+@keyframes marquee{to{transform:translateX(calc(-50% - 8px))}}
+@media (max-width:760px){.fan{display:none}.mq{display:block}.gal{margin-top:12px}}
+@media (prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq .track{animation:none}.g,.card{transition:none}}
 
-  /* Hamburger button — hidden on desktop */
-  .menu-toggle{
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 36px; height: 36px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-raised);
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .menu-toggle .bar{
-    display: block;
-    width: 16px; height: 2px;
-    background: var(--text);
-    position: relative;
-    transition: background-color .2s ease, transform .2s ease;
-  }
-  .menu-toggle .bar::before, .menu-toggle .bar::after{
-    content: "";
-    position: absolute;
-    left: 0;
-    width: 16px; height: 2px;
-    background: var(--text);
-    transition: transform .2s ease, top .2s ease, opacity .15s ease;
-  }
-  .menu-toggle .bar::before{ top: -5px; }
-  .menu-toggle .bar::after{ top: 5px; }
-  .menu-toggle.is-open .bar{ background: transparent; }
-  .menu-toggle.is-open .bar::before{ top: 0; transform: rotate(45deg); }
-  .menu-toggle.is-open .bar::after{ top: 0; transform: rotate(-45deg); }
+.gal-head h2{font-size:clamp(22px,2.6vw,30px);margin:0}
+section.blk+section.blk .gal-head{margin-bottom:12px}
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.stack div{padding:22px 20px 22px 0;border-bottom:1px solid var(--line)}
+.stack dt{font-weight:600;margin-bottom:6px}.stack dd{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:820px){.stack{grid-template-columns:1fr 1fr}}
+.about{max-width:34em;font-size:clamp(20px,2.4vw,26px);line-height:1.42;letter-spacing:-.015em}
+.about p+p{margin-top:1em;color:var(--muted);font-size:18px}
+.mail{display:inline-block;font-weight:800;font-size:clamp(28px,6.4vw,88px);line-height:1;letter-spacing:-.05em;text-decoration:none;word-break:break-all;transition:color .15s}
+.mail:hover{color:var(--hot)}
+.acts{display:flex;gap:26px;margin-top:26px;font-weight:600;font-size:15px}
+.acts a:hover{color:var(--hot)}
+.acts :focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+footer{margin-top:clamp(72px,10vw,128px);padding:24px 0 36px;border-top:1px solid var(--line);color:var(--muted)}
 
-  /* Mobile dropdown panel */
-  .mobile-menu{
-    display: none;
-    position: fixed;
-    top: 65px;
-    left: 0; right: 0;
-    bottom: 0;
-    background: var(--bg);
-    z-index: 25;
-    padding: 8px 24px 32px;
-    overflow-y: auto;
-    opacity: 0;
-    transform: translateY(-8px);
-    pointer-events: none;
-    transition: opacity .2s ease, transform .2s ease;
-  }
-  .mobile-menu.is-open{ opacity: 1; transform: translateY(0); pointer-events: auto; }
-  .mobile-menu ul{ list-style:none; display:flex; flex-direction:column; }
-  .mobile-menu li{ border-bottom: 1px solid var(--border-soft); }
-  .mobile-menu a{
-    display:block;
-    font-family: var(--font-head);
-    font-size: 17px;
-    color: var(--text);
-    text-decoration: none;
-    padding: 18px 4px;
-  }
-  .mobile-menu a.active{ color: var(--accent); }
+/* last sections: smaller, calmer */
+.avail{color:var(--muted);font-size:16px;margin:0 0 14px}
+#stack h2,#about h2,#contact h2{font-size:clamp(20px,2.2vw,26px);margin-bottom:22px}
+#stack,#about,#contact{padding-top:clamp(56px,7vw,88px)}
+.stack dt{font-size:15px}.stack dd{font-size:14px}.stack div{padding:16px 16px 16px 0}
+.about{font-size:17px;line-height:1.6;max-width:34em}
+.about p+p{font-size:16px}
+.mail{font-size:clamp(22px,3.6vw,40px);letter-spacing:-.035em}
+.acts{margin-top:18px;font-size:14px}
+footer{margin-top:clamp(56px,7vw,88px)}
 
-  @media (max-width: 680px){
-    .nav-links-wrap{ display:none; }
-    .menu-toggle{ display: flex; }
-    .mobile-menu{ display: block; }
-  }
+/* copy button */
+.acts{align-items:center}
+.acts button.copy{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border:1px solid var(--line);border-radius:100px;font-weight:600;font-size:14px;color:var(--ink);position:relative;overflow:hidden;transition:border-color .2s,color .2s,background-color .25s,transform .12s}
+.acts button.copy:hover{border-color:var(--hot);color:var(--hot)}
+.acts button.copy:active{transform:scale(.96)}
+.acts button.copy:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.copy .ico{position:relative;width:16px;height:16px;flex:none}
+.copy .ico svg{position:absolute;inset:0;width:16px;height:16px;transition:opacity .2s,transform .3s cubic-bezier(.16,1,.3,1)}
+.copy .i-check{opacity:0;transform:scale(.5)}
+.copy .i-check path{stroke-dasharray:26;stroke-dashoffset:26}
+.copy .lbl{position:relative;display:grid;overflow:hidden}
+.copy .lbl span{grid-area:1/1;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s}
+.copy .l-b{transform:translateY(110%);opacity:0}
+.acts button.copy.done{border-color:#2FD07A;color:#fff;background:#1FA85F}
+.copy.done .i-copy{opacity:0;transform:scale(.5) rotate(-20deg)}
+.copy.done .i-check{opacity:1;transform:scale(1)}
+.copy.done .i-check path{animation:draw .35s .08s cubic-bezier(.16,1,.3,1) forwards}
+.copy.done .l-a{transform:translateY(-110%);opacity:0}
+.copy.done .l-b{transform:translateY(0);opacity:1}
+.acts button.copy.fail{border-color:var(--hot)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.copy .i-check path{stroke-dashoffset:0;animation:none!important}}
 
-  .progress-track{ height: 2px; background: var(--border-soft); }
-  .progress-fill{ height: 100%; width: 0%; background: var(--accent); transition: width .1s linear; }
-
-  /* ---------- HERO ---------- */
-  .hero{ padding: 72px 0 60px; }
-  .window{
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6);
-    max-width: 640px;
-    width: 100%;
-    transition: background-color .2s ease, border-color .2s ease;
-  }
-  .window-bar{ display:flex; align-items:center; gap: 8px; padding: 11px 14px; background: var(--bg-raised); border-bottom: 1px solid var(--border); transition: background-color .2s ease, border-color .2s ease; }
-  .dot{ width: 10px; height: 10px; border-radius: 50%; opacity: 0.85; flex-shrink:0; }
-  .dot-r{ background: #FF5F57; } .dot-y{ background: #FEBC2E; } .dot-g{ background: #28C840; }
-  .window-title{ margin-left: 8px; font-family: var(--font-head); font-size: 12.5px; color: var(--text-muted); }
-  .window-body{ position: relative; padding: 20px 20px 22px; font-family: var(--font-head); font-size: 14px; min-height: 168px; overflow: hidden; }
-  .window-body::before{
-    content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
-    background: radial-gradient(180px circle at var(--mx,50%) var(--my,50%), rgba(232,163,61,0.10), transparent 70%);
-    transition: opacity .3s ease;
-  }
-  .window-body:hover::before{ opacity:1; }
-  .terminal-line{ color: var(--text); position:relative; word-break: break-word; }
-  .prompt{ color: var(--accent-blue); }
-  #typed-cmd{ color: var(--text); }
-  .cursor{ display: inline-block; color: var(--accent); animation: blink 1s steps(1) infinite; }
-  @keyframes blink{ 50%{ opacity: 0; } }
-  .json-output{ margin: 12px 0 0 0; color: var(--text-muted); white-space: pre-wrap; word-break: break-word; font-size: 13.5px; line-height: 1.7; position:relative; }
-  .json-output .key{ color: var(--accent-blue); }
-  .json-output .str{ color: var(--accent); }
-  .json-output .arr{ color: var(--accent-rose); }
-
-  .hero-thesis{ max-width: 720px; margin-top: 40px; opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-  .hero-thesis.revealed{ opacity: 1; transform: translateY(0); }
-  .hero-thesis h1{ font-size: clamp(28px, 4.6vw, 44px); line-height: 1.18; }
-  .hero-thesis h1 .accent{ color: var(--accent); }
-  .hero-sub{ font-size: 17px; color: var(--text-muted); max-width: 560px; margin-top: 16px; }
-  .hero-sub strong{ color: var(--text); font-weight: 600; }
-
-  .status-pill{ display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-head); font-size: 12.5px; color: var(--text-muted); margin-top: 18px; border: 1px solid var(--border); padding: 6px 12px; border-radius: 100px; transition: border-color .15s ease; }
-  .status-dot{ width: 7px; height: 7px; border-radius: 50%; background: #28C840; box-shadow: 0 0 0 3px rgba(40,200,64,0.15); flex-shrink:0; }
-
-  .hero-cta{ display:flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
-  .btn{ font-family: var(--font-body); font-weight: 600; font-size: 14.5px; padding: 12px 20px; border-radius: var(--radius); text-decoration: none; display: inline-block; transition: transform .15s ease, border-color .15s ease, background-color .2s ease, color .15s ease; text-align:center; }
-  .btn-primary{ background: var(--accent); color: var(--accent-contrast); }
-  .btn-primary:hover{ transform: translateY(-1px); }
-  .btn-ghost{ border: 1px solid var(--border); color: var(--text); }
-  .btn-ghost:hover{ border-color: var(--accent-blue); color: var(--accent-blue); }
-
-  /* ---------- SECTION GENERIC ---------- */
-  .section{ padding: 84px 0; border-top: 1px solid var(--border-soft); transition: border-color .2s ease; }
-  .section h2{ font-size: clamp(22px, 3vw, 30px); margin-bottom: 34px; }
-  .reveal{ opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
-  .reveal.in-view{ opacity: 1; transform: translateY(0); }
-
-  /* ---------- STACK ---------- */
-  .tree{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .tree-group{
-    border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; background: var(--bg-alt);
-    transition: background-color .2s ease, border-color .15s ease, transform .15s ease;
-    min-width: 0;
-  }
-  .tree-group:hover{ border-color: var(--accent-blue); transform: translateY(-2px); }
-  .tree-group.span-2{ grid-column: 1 / -1; }
-  .tree-folder{ font-family: var(--font-head); font-size: 14px; color: var(--accent-blue); margin: 0 0 14px 0; }
-  .tree-folder .slash{ color: var(--text-muted); }
-  .tree-items{ display:flex; flex-wrap: wrap; gap: 8px; }
-  .tree-note{ font-size: 12px; color: var(--text-muted); opacity: .75; margin-top: 13px; }
-
-  /* ---------- PROJECTS ---------- */
-  .commit-list{ display:flex; flex-direction: column; gap: 16px; }
-  .commit-card{
-    border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; background: var(--bg-alt);
-    transition: border-color .2s ease, transform .15s ease, background-color .2s ease;
-  }
-  .commit-card:hover{ border-color: var(--accent-blue); transform: translateY(-2px); }
-  .commit-card.highlight{ animation: pulse 1.6s ease; }
-  @keyframes pulse{ 0%,100%{ border-color: var(--border); } 35%{ border-color: var(--accent); } }
-  .commit-meta{ display:flex; align-items:center; gap: 10px; font-family: var(--font-head); font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; flex-wrap: wrap; }
-  .commit-hash{ color: var(--accent-rose); }
-  .commit-card h3{ font-family: var(--font-body); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-  .commit-card p{ color: var(--text-muted); font-size: 15px; }
-  .commit-more{ max-height: 0; overflow: hidden; opacity: 0; margin-top: 0; transition: max-height .35s ease, opacity .3s ease, margin-top .35s ease; }
-  .commit-card.open .commit-more{ max-height: 220px; opacity: 1; margin-top: 12px; }
-  .expand-btn{ background:none; border:none; color: var(--accent-blue); font-family: var(--font-head); font-size: 12.5px; cursor:pointer; padding: 8px 0; margin-top: 6px; }
-  .expand-btn:hover{ color: var(--accent); }
-  .commit-tags{ display:flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .commit-links{ display:flex; gap: 18px; margin-top: 16px; flex-wrap: wrap; }
-  .commit-links a{ font-family: var(--font-head); font-size: 13.5px; text-decoration: none; color: var(--accent); padding: 4px 0; }
-  .commit-links a:hover{ color: var(--accent-blue); }
-
-  /* ---------- ABOUT / README ---------- */
-  .readme{ border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; max-width: 760px; transition: background-color .2s ease, border-color .2s ease; }
-  .readme-tab{ font-family: var(--font-head); font-size: 12.5px; color: var(--text-muted); background: var(--bg-raised); border-bottom: 1px solid var(--border); padding: 10px 16px; transition: background-color .2s ease, border-color .2s ease; }
-  .readme-body{ padding: 26px 26px 28px; background: var(--bg-alt); transition: background-color .2s ease; }
-  .readme-body p{ color: var(--text-muted); font-size: 15.5px; margin-bottom: 14px; }
-  .readme-body p:last-child{ margin-bottom: 0; }
-  .readme-body strong{ color: var(--text); }
-  .md-heading{ font-family: var(--font-head); color: var(--accent-blue); font-size: 13px; margin: 24px 0 10px !important; }
-  .md-heading:first-child{ margin-top: 0 !important; }
-  .md-list{ list-style: none; margin-bottom: 14px; }
-  .md-list li{ position: relative; padding-left: 18px; color: var(--text-muted); font-size: 15px; margin-bottom: 8px; }
-  .md-list li::before{ content:"–"; position:absolute; left:0; color: var(--accent); }
-  .file-meta{ font-size: 11.5px; color: var(--text-muted); padding: 10px 16px; border-top: 1px solid var(--border); background: var(--bg-raised); transition: background-color .2s ease, border-color .2s ease; }
-
-  /* ---------- CONTACT ---------- */
-  .contact-inner{ max-width: 620px; }
-  .contact-inner p{ color: var(--text-muted); font-size: 16px; margin-top: 14px; }
-  .contact-code{
-    margin-top: 22px; font-family: var(--font-head); font-size: 13px; padding: 14px 16px;
-    background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius);
-    color: var(--text-muted); display:flex; align-items:center; gap: 12px; flex-wrap: wrap;
-    transition: background-color .2s ease, border-color .2s ease;
-  }
-  .contact-code .prompt{ color: var(--accent-blue); }
-  .contact-code .str{ color: var(--accent); word-break: break-all; }
-  .copy-btn{
-    margin-left: auto; font-family: var(--font-head); font-size: 12px;
-    border: 1px solid var(--border); background: var(--bg-raised); color: var(--text-muted);
-    padding: 6px 11px; border-radius: var(--radius); cursor: pointer;
-    transition: border-color .15s ease, color .15s ease, background-color .2s ease;
-  }
-  .copy-btn:hover{ border-color: var(--accent-blue); color: var(--text); }
-  .copy-btn.copied{ border-color: var(--accent); color: var(--accent); }
-  .contact-actions{ display:flex; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
-
-  /* ---------- FOOTER ---------- */
-  footer{ border-top: 1px solid var(--border-soft); padding: 28px 0 40px; transition: border-color .2s ease; }
-  .footer-inner{ display:flex; justify-content: space-between; align-items:center; flex-wrap: wrap; gap: 10px; font-family: var(--font-head); font-size: 12.5px; color: var(--text-muted); }
-  .footer-status{ display:inline-block; transition: opacity .3s ease; }
-
-  /* ---------- RESPONSIVE (MOBILE) ---------- */
-  @media (max-width: 640px){
-    .wrap{ padding: 0 18px; }
-    .nav-inner{ padding: 14px 18px; gap: 14px; }
-    .hero{ padding: 44px 0 44px; }
-    .section{ padding: 56px 0; }
-    .section h2{ margin-bottom: 24px; }
-    .hero-thesis{ margin-top: 30px; }
-    .hero-sub{ font-size: 15.5px; }
-    .hero-cta{ margin-top: 24px; }
-    .hero-cta .btn{ flex: 1 1 auto; text-align:center; }
-    .tree{ grid-template-columns: 1fr; gap: 14px; }
-    .tree-group{ padding: 16px; }
-    .commit-card{ padding: 18px; }
-    .commit-card h3{ font-size: 16.5px; }
-    .readme-body{ padding: 20px 18px 22px; }
-    .contact-code{ font-size: 12.5px; padding: 12px 14px; }
-    .copy-btn{ margin-left: 0; width: 100%; text-align:center; }
-    .contact-actions .btn{ flex: 1 1 auto; text-align:center; }
-    .footer-inner{ flex-direction: column; align-items: flex-start; gap: 6px; }
-    body{ font-size: 15px; }
-  }
-
-  @media (max-width: 380px){
-    .window-body{ padding: 16px 14px 18px; font-size: 12.5px; }
-    .json-output{ font-size: 12px; }
-    .nav-cta{ padding: 7px 11px; font-size: 12.5px; }
-  }
+/* polish */
+.skip{position:fixed;left:16px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;transition:top .15s}
+.skip:focus{top:12px}
+header.nav{transition:background-color .25s,border-color .25s,backdrop-filter .25s;border-bottom:1px solid transparent}
+header.nav.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav nav a[aria-current="true"]{color:var(--ink)}
+section.blk{scroll-margin-top:64px}
+#contact{min-height:calc(100svh - 64px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to content</a>
+<header class="nav"><div class="wrap"><a href="#top">Jbre</a><nav aria-label="Main"><a href="#work">Work</a><a href="#stack">Stack</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
 
-<header class="nav">
-  <div class="nav-inner">
-    <a href="#" class="logo">~/<span>Jbre</span></a>
-    <div class="nav-links-wrap">
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#stack" data-target="stack">Stack</a></li>
-        <li><a href="#projects" data-target="projects">Projects</a></li>
-        <li><a href="#about" data-target="about">About</a></li>
-      </ul>
-      <span class="nav-underline" id="nav-underline"></span>
+<main id="top">
+  <section class="hero">
+    <canvas id="dots" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <h1>Mobile apps and the APIs behind them.</h1>
+        <p class="sub">Full-stack developer working in React Native, Flutter and Python.</p>
+      </div>
+      <pre class="ascii" id="ascii" aria-hidden="true"></pre>
     </div>
-    <div class="right-actions">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  </section>
+
+  <div class="wrap">
+    <section class="blk" id="work">
+      <h2>Work</h2>
+      <div class="index" id="index">
+        <a class="row" href="https://github.com/unq0de/statement_ai" target="_blank" rel="noopener" data-pv="0">
+          <h3>Statement AI</h3><span class="yr">2026</span>
+          <p class="what">A REST API that extracts transactions from bank statement PDFs, categorizes them, and generates a monthly summary using Google Gemini. Includes GDPR data export and account deletion. Solo project.</p>
+          <span class="go">View source <span>→</span></span>
+        </a>
+        <a class="row" href="https://github.com/unq0de/linux-cheatsheet" target="_blank" rel="noopener" data-pv="1">
+          <h3>Linux Cheat Sheet</h3><span class="yr">2026</span>
+          <p class="what">A single-file Linux and Bash command reference covering permissions, processes, systemd and troubleshooting.</p>
+          <span class="go">View source <span>→</span></span>
+        </a>
+        <div class="float" id="float" aria-hidden="true">
+          <div class="pv">
+            <b>Statement AI</b>
+            <ul>
+              <li>JWT auth, per-user data isolation</li>
+              <li>GDPR export and account erasure</li>
+              <li>Scheduled retention cleanup</li>
+              <li>Consistent error handling</li>
+            </ul>
+            <small>Python, Django, PostgreSQL, Docker</small>
+          </div>
+          <div class="pv">
+            <b>Linux Cheat Sheet</b>
+            <ul>
+              <li>chmod octal calculator</li>
+              <li>Kill-signals table</li>
+              <li>Troubleshooting matrix</li>
+              <li>Progress checklist</li>
+            </ul>
+            <small>Linux, Bash</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="blk" id="gallery" aria-labelledby="h-gal">
+      <div class="gal-head"><h2 id="h-gal" style="margin:0">More work</h2>
+        <a class="pill" href="https://github.com/Unq0de" target="_blank" rel="noopener">All repos <span>&rarr;</span></a></div>
+      <div class="gal">
+        <div class="fan"><div class="g" style="--z:4;--y:80"><a class="card" href="https://github.com/unq0de/statement_ai" target="_blank" rel="noopener"><b>Statement AI</b><small>Bank statement PDFs to structured transactions</small></a></div><div class="g" style="--z:3;--y:100"><a class="card" href="https://github.com/unq0de/linux-cheatsheet" target="_blank" rel="noopener"><b>Linux Cheat Sheet</b><small>Linux and Bash command reference</small></a></div><div class="g" style="--z:2;--y:120"><a class="card slot" href="#contact"><b>Open slot</b><small>Mobile app or API</small></a></div><div class="g" style="--z:1;--y:100"><a class="card slot" href="#contact"><b>Open slot</b><small>Available for a new project</small></a></div></div>
+        <div class="mq" aria-label="Projects"><div class="track" id="track"></div></div>
+      </div>
+    </section>
+
+    
+    <section class="blk" id="stack">
+      <h2>Stack</h2>
+      <dl class="stack">
+        <div><dt>Mobile</dt><dd>React Native, Flutter, Dart, TypeScript</dd></div>
+        <div><dt>Web</dt><dd>React, TypeScript, Tailwind, Vite</dd></div>
+        <div><dt>Backend</dt><dd>Python, Django, REST, PostgreSQL</dd></div>
+        <div><dt>Shipping</dt><dd>Docker, Git, CI/CD, Linux</dd></div>
+      </dl>
+    </section>
+
+    <section class="blk" id="about">
+      <h2>About</h2>
+      <div class="about">
+        <p>I'm a full-stack developer focused on mobile apps and the backends that support them. I work mainly with React Native, Flutter and Python, from the API to the interface.</p>
+        <p>I design around how the product will be used, keep the code maintainable, and release early so feedback can shape later iterations. I treat data protection as part of the design, as in Statement AI's GDPR export and account deletion. I'm currently building experience in AI integration and performance optimization.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="contact">
+      <h2>Contact</h2>
+      <p class="avail">Available for new projects. Send a short description of what you need.</p>
+      <a class="mail" href="mailto:contact@jbre.dev">contact@jbre.dev</a>
+      <div class="acts"><button id="copy" class="copy" type="button" aria-label="Copy email address">
+        <span class="ico" aria-hidden="true">
+          <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+          <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <span class="lbl"><span class="l-a">Copy address</span><span class="l-b" aria-hidden="true">Copied</span></span>
       </button>
-      <a href="#contact" class="nav-cta">Contact</a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span class="bar"></span>
-      </button>
-    </div>
+      <span class="sr" id="copy-status" role="status" aria-live="polite"></span><a href="https://github.com/Unq0de" target="_blank" rel="noopener">GitHub</a></div>
+    </section>
+    <footer class="mono">© <span id="y"></span> Jbre</footer>
   </div>
-  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-  <nav class="mobile-menu" id="mobile-menu">
-    <ul>
-      <li><a href="#stack" data-target="stack">Stack</a></li>
-      <li><a href="#projects" data-target="projects">Projects</a></li>
-      <li><a href="#about" data-target="about">About</a></li>
-      <li><a href="#contact" data-target="contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main>
-  <!-- ================= HERO ================= -->
-  <section class="hero wrap">
-    <div class="window">
-      <div class="window-bar">
-        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-        <span class="window-title">me.sh</span>
-      </div>
-      <div class="window-body">
-        <p class="terminal-line"><span class="prompt">$</span> <span id="typed-cmd"></span><span class="cursor" id="cursor">▌</span></p>
-        <pre class="json-output" id="typed-json"></pre>
-      </div>
-    </div>
-
-    <div class="hero-thesis" id="hero-thesis">
-      <h1>Apps, APIs &amp; backends,<br><span class="accent">that simply work.</span></h1>
-      <p class="hero-sub">I'm <strong>Jbre</strong> — I build apps and the systems behind them: React Native and Flutter up front, Python and APIs doing the heavy lifting underneath. I like turning rough ideas into things people actually use.</p>
-      <span class="status-pill"><span class="status-dot"></span>Open to new projects</span>
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">View projects</a>
-        <a href="#contact" class="btn btn-ghost">Get in touch</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= STACK ================= -->
-  <section id="stack" class="section wrap">
-    <p class="eyebrow reveal">// stack</p>
-    <h2 class="reveal">What I work with</h2>
-    <div class="tree reveal">
-      <div class="tree-group">
-        <p class="tree-folder">mobile<span class="slash">/</span></p>
-        <div class="tree-items">
-          <button class="tag" data-tech="react native" type="button">React Native</button>
-          <button class="tag" data-tech="flutter" type="button">Flutter</button>
-          <button class="tag" data-tech="dart" type="button">Dart</button>
-          <button class="tag" data-tech="typescript" type="button">TypeScript</button>
-        </div>
-        <p class="tree-note">// native feel, cross-platform speed</p>
-      </div>
-      <div class="tree-group">
-        <p class="tree-folder">frontend<span class="slash">/</span></p>
-        <div class="tree-items">
-          <button class="tag" data-tech="react" type="button">React</button>
-          <button class="tag" data-tech="typescript" type="button">TypeScript</button>
-          <button class="tag" data-tech="tailwind" type="button">Tailwind</button>
-          <button class="tag" data-tech="vite" type="button">Vite</button>
-        </div>
-        <p class="tree-note">// fast, accessible interfaces</p>
-      </div>
-      <div class="tree-group">
-        <p class="tree-folder">backend + apis<span class="slash">/</span></p>
-        <div class="tree-items">
-          <button class="tag" data-tech="python" type="button">Python</button>
-          <button class="tag" data-tech="django" type="button">Django</button>
-          <button class="tag" data-tech="rest" type="button">REST</button>
-          <button class="tag" data-tech="postgresql" type="button">PostgreSQL</button>
-        </div>
-        <p class="tree-note">// APIs that scale without drama</p>
-      </div>
-      <div class="tree-group">
-        <p class="tree-folder">tooling<span class="slash">/</span></p>
-        <div class="tree-items">
-          <button class="tag" data-tech="docker" type="button">Docker</button>
-          <button class="tag" data-tech="git" type="button">Git</button>
-          <button class="tag" data-tech="ci/cd" type="button">CI/CD</button>
-          <button class="tag" data-tech="linux" type="button">Linux</button>
-        </div>
-        <p class="tree-note">// keeping it all shippable</p>
-      </div>
-      <div class="tree-group span-2">
-        <p class="tree-folder">currently exploring<span class="slash">/</span></p>
-        <div class="tree-items">
-          <span class="tag tag-learning">ai integration</span>
-          <span class="tag tag-learning">performance optimization</span>
-        </div>
-        <p class="tree-note">// tap a tag above — it'll jump to a matching project</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PROJECTS ================= -->
-  <section id="projects" class="section wrap">
-    <p class="eyebrow reveal">// projects</p>
-    <h2 class="reveal">Selected work</h2>
-    <div class="commit-list">
-      <article class="commit-card reveal">
-        <div class="commit-meta"><span class="commit-hash">#d41af92</span><span>2026</span></div>
-        <h3>Statement AI — bank statement API</h3>
-        <p>A REST API that reads bank statement PDFs and turns them into structured, categorized transactions instead of manual bookkeeping. Google Gemini extracts and categorizes every line item, then writes a plain-language summary of the month. Solo project, built with GDPR data export and account erasure from day one.</p>
-        <p class="commit-more" id="more-1">JWT auth with per-user data isolation, a scheduled retention-cleanup job, and a project-wide exception handler so every failure — from an expired token to a broken PDF — comes back as a clean, consistent error instead of a stack trace.</p>
-        <button class="expand-btn" data-target="more-1" type="button" aria-expanded="false">+ details</button>
-        <div class="commit-tags">
-          <span class="tag" data-tech="python">Python</span>
-          <span class="tag" data-tech="django">Django</span>
-          <span class="tag" data-tech="postgresql">PostgreSQL</span>
-          <span class="tag" data-tech="docker">Docker</span>
-        </div>
-        <div class="commit-links"><a href="https://github.com/unq0de/statement_ai" target="_blank" rel="noopener">Code →</a><a href="https://github.com/unq0de/statement_ai#api-reference" target="_blank" rel="noopener">Docs →</a></div>
-      </article>
-
-      <article class="commit-card reveal">
-        <div class="commit-meta"><span class="commit-hash">#9c72e04</span><span>2026</span></div>
-        <h3>Linux Cheat Sheet — interactive reference</h3>
-        <p>A single-file Linux/Bash command reference, built as the page I actually reach for instead of googling the same commands again. Covers everything from permissions and processes to systemd and troubleshooting, organized so you can scan it fast under pressure.</p>
-        <p class="commit-more" id="more-2">Includes a chmod octal calculator, a kill-signals table, a troubleshooting matrix mapped to diagnostic commands, and a checklist to track what you've actually internalized versus just looked up once.</p>
-        <button class="expand-btn" data-target="more-2" type="button" aria-expanded="false">+ details</button>
-        <div class="commit-tags">
-          <span class="tag" data-tech="linux">Linux</span>
-          <span class="tag" data-tech="bash">Bash</span>
-        </div>
-        <div class="commit-links"><a href="https://github.com/unq0de/linux-cheatsheet" target="_blank" rel="noopener">Code →</a></div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ================= ABOUT ================= -->
-  <section id="about" class="section wrap">
-    <p class="eyebrow reveal">// about</p>
-    <h2 class="reveal">README.md</h2>
-    <div class="readme reveal">
-      <div class="readme-tab">about.md</div>
-      <div class="readme-body">
-        <p class="md-heading">## who I am</p>
-        <p>I'm a developer who likes seeing the whole picture — from the screen someone taps on to the API request that makes it actually do something. Most of my time goes into mobile and web apps built with React Native, Flutter and React, backed by Python APIs and backends that hold up under real use.</p>
-
-        <p class="md-heading">## how I work</p>
-        <ul class="md-list">
-          <li>Start from how it should feel to use, not just how it should be built</li>
-          <li>Keep the code as clean as the interface it powers</li>
-          <li>Ship early, then refine with real feedback</li>
-          <li>Ask questions before making assumptions</li>
-        </ul>
-
-        <p class="md-heading">## currently</p>
-        <p>Deep in AI integration and optimization — wiring models into real workflows and shipping concrete, working web apps instead of one-off prototypes.</p>
-
-        <p class="md-heading">## off the clock</p>
-        <p>Still at the keyboard, just without a deadline.</p>
-      </div>
-      <div class="file-meta" id="file-meta"></div>
-    </div>
-  </section>
-
-  <!-- ================= CONTACT ================= -->
-  <section id="contact" class="section wrap">
-    <div class="contact-inner">
-      <p class="eyebrow reveal">// contact</p>
-      <h2 class="reveal">Let's build something.</h2>
-      <p class="reveal">Have an idea, a rough prototype, or a question you're stuck on? Send it over.</p>
-      <div class="contact-code reveal">
-        <span class="prompt">$</span> mailto <span class="str">contact@jbre.dev</span>
-        <button class="copy-btn" id="copy-email" type="button" aria-label="Copy email address">Copy</button>
-      </div>
-      <div class="contact-actions reveal">
-        <a href="mailto:contact@jbre.dev" class="btn btn-primary">Send an email</a>
-        <a href="https://github.com/Unq0de" class="btn btn-ghost" target="_blank" rel="noopener">GitHub →</a>
-      </div>
-    </div>
-  </section>
 </main>
 
-<footer>
-  <div class="wrap footer-inner">
-    <span>© <span id="year"></span> Jbre</span>
-    <span class="footer-status" id="footer-status">Open to new projects</span>
-  </div>
-</footer>
-
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('y').textContent=new Date().getFullYear();
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
 
-  /* ---------- THEME ---------- */
-  var root = document.documentElement;
-  var toggleBtn = document.getElementById('theme-toggle');
-  function applyTheme(theme){
-    if (theme === 'light') root.setAttribute('data-theme', 'light');
-    else root.removeAttribute('data-theme');
-  }
-  (function initTheme(){
-    var stored = null;
-    try { stored = localStorage.getItem('jbre-theme'); } catch(e) {}
-    if (stored) { applyTheme(stored); return; }
-    if (window.matchMedia('(prefers-color-scheme: light)').matches) applyTheme('light');
-  })();
-  toggleBtn.addEventListener('click', function(){
-    var isLight = root.getAttribute('data-theme') === 'light';
-    var next = isLight ? 'dark' : 'light';
-    applyTheme(next);
-    try { localStorage.setItem('jbre-theme', next); } catch(e) {}
-  });
-
-  /* ---------- MOBILE MENU ---------- */
-  var menuToggle = document.getElementById('menu-toggle');
-  var mobileMenu = document.getElementById('mobile-menu');
-  function closeMenu(){
-    menuToggle.classList.remove('is-open');
-    mobileMenu.classList.remove('is-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('menu-open');
-  }
-  function openMenu(){
-    menuToggle.classList.add('is-open');
-    mobileMenu.classList.add('is-open');
-    menuToggle.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('menu-open');
-  }
-  menuToggle.addEventListener('click', function(){
-    var isOpen = mobileMenu.classList.contains('is-open');
-    if (isOpen) closeMenu(); else openMenu();
-  });
-  mobileMenu.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', closeMenu);
-  });
-  window.addEventListener('resize', function(){
-    if (window.innerWidth > 680) closeMenu();
-  });
-
-  /* ---------- TERMINAL TYPING ---------- */
-  var cmdEl = document.getElementById('typed-cmd');
-  var jsonEl = document.getElementById('typed-json');
-  var cursorEl = document.getElementById('cursor');
-  var thesisEl = document.getElementById('hero-thesis');
-  var command = 'whoami --as-json';
-  var jsonLines = [
-    '{',
-    '  <span class="key">"role"</span>: <span class="str">"Fullstack &amp; App Developer"</span>,',
-    '  <span class="key">"stack"</span>: [<span class="arr">"React Native"</span>, <span class="arr">"Flutter"</span>, <span class="arr">"Python"</span>],',
-    '  <span class="key">"builds"</span>: <span class="str">"apps, apis, backends"</span>,',
-    '  <span class="key">"available"</span>: <span class="str">true</span>',
-    '}'
-  ];
-  function revealThesis(){ thesisEl.classList.add('revealed'); }
-
-  if (reduceMotion) {
-    cmdEl.textContent = command;
-    jsonEl.innerHTML = jsonLines.join('\n');
-    cursorEl.style.display = 'none';
-    revealThesis();
-  } else {
-    var i = 0;
-    function typeCmd(){
-      if (i <= command.length) { cmdEl.textContent = command.slice(0, i); i++; setTimeout(typeCmd, 38); }
-      else { setTimeout(typeJson, 250); }
+/* dot grid that lights up around the cursor */
+(function(){
+  var c=document.getElementById('dots'),x=c.getContext('2d'),hero=c.parentNode,W,H,dpr,mx=-999,my=-999,sx=-999,sy=-999,GAP=30,t0=0,run=true;
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+  hero.addEventListener('pointerleave',function(){mx=my=-999});
+  new IntersectionObserver(function(e){run=e[0].isIntersecting;if(run)requestAnimationFrame(draw)}).observe(hero);
+  function draw(t){
+    if(!run)return;
+    var dot=cssv('--dot'),hot=cssv('--hot');
+    if(sx<-900){sx=mx;sy=my}else{sx+=(mx-sx)*.18;sy+=(my-sy)*.18}
+    x.clearRect(0,0,W,H);
+    for(var i=GAP/2;i<W;i+=GAP)for(var j=GAP/2;j<H;j+=GAP){
+      var d=Math.hypot(i-sx,j-sy),k=Math.max(0,1-d/220),amb=reduce?0:(Math.sin(i*.012+j*.009+t*.0006)+1)*.12;
+      x.fillStyle=k>.02?hot:dot;x.globalAlpha=k>.02?.25+k*.75:.55+amb;
+      x.beginPath();x.arc(i,j,1.3+k*3.2,0,6.283);x.fill();
     }
-    var lineIndex = 0;
-    function typeJson(){
-      if (lineIndex < jsonLines.length) {
-        jsonEl.innerHTML += (lineIndex > 0 ? '\n' : '') + jsonLines[lineIndex];
-        lineIndex++; setTimeout(typeJson, 110);
-      } else { setTimeout(revealThesis, 200); }
-    }
-    setTimeout(typeCmd, 400);
+    x.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(draw);
   }
+  requestAnimationFrame(draw);
+  if(reduce)hero.addEventListener('pointermove',function(){requestAnimationFrame(draw)});
+})();
 
-  /* ---------- HERO SPOTLIGHT ---------- */
-  if (window.matchMedia('(pointer: fine)').matches && !reduceMotion) {
-    var wb = document.querySelector('.window-body');
-    wb.addEventListener('mousemove', function(e){
-      var rect = wb.getBoundingClientRect();
-      wb.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-      wb.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+/* ASCII shimmer of the word JBRE */
+(function(){
+  var el=document.getElementById('ascii'),cols=44,rows=13,ramp=' .:-=+*#%@',m=document.createElement('canvas');
+  m.width=cols;m.height=rows;var g=m.getContext('2d');
+  g.fillStyle='#000';g.fillRect(0,0,cols,rows);g.fillStyle='#fff';g.font='800 15px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('JBRE',cols/2,rows/2+1);
+  var d=g.getImageData(0,0,cols,rows).data;
+  function frame(t){
+    var s='';
+    for(var r=0;r<rows;r++){for(var c=0;c<cols;c++){
+      var v=d[(r*cols+c)*4]/255,w=reduce?0:Math.sin(c*.35+r*.5+t*.002)*.5+.5;
+      var n=v>.35?Math.min(9,Math.round(6+v*3)):Math.round(w*w*2.2);
+      s+=ramp[n]}s+='\n'}
+    el.textContent=s;
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+(function(){
+  var idx=document.getElementById('index'),fl=document.getElementById('float'),
+      pvs=fl.querySelectorAll('.pv'),rows=idx.querySelectorAll('.row'),
+      reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,
+      tx=0,ty=0,cx=0,cy=0,raf=null;
+  function show(i,x,y){
+    rows.forEach(function(r,k){r.classList.toggle('on',k===i)});
+    pvs.forEach(function(p,k){p.classList.toggle('on',k===i)});
+    idx.classList.add('dim');fl.classList.add('show');
+    if(x!=null){tx=x;ty=y;if(!raf)loop()}
+  }
+  function hide(){idx.classList.remove('dim');fl.classList.remove('show');rows.forEach(function(r){r.classList.remove('on')})}
+  function target(e){
+    var r=idx.getBoundingClientRect();
+    return [Math.min(e.clientX-r.left+24,r.width-fl.offsetWidth),e.clientY-r.top-fl.offsetHeight/2];
+  }
+  function loop(){
+    cx+=(tx-cx)*(reduce?1:.14);cy+=(ty-cy)*(reduce?1:.14);
+    fl.style.translate=cx+'px '+cy+'px';
+    raf=(Math.abs(tx-cx)>.3||Math.abs(ty-cy)>.3)?requestAnimationFrame(loop):null;
+  }
+  rows.forEach(function(row,i){
+    row.addEventListener('pointerenter',function(e){
+      if(e.pointerType==='touch')return;
+      var t=target(e);if(!fl.classList.contains('show')){cx=t[0];cy=t[1]}
+      show(i,t[0],t[1]);
     });
-  }
-
-  /* ---------- SCROLL REVEAL ---------- */
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    var ioReveal = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) { entry.target.classList.add('in-view'); ioReveal.unobserve(entry.target); }
-      });
-    }, { threshold: 0.15 });
-    revealEls.forEach(function(el){ ioReveal.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('in-view'); });
-  }
-
-  /* ---------- ACTIVE NAV + SLIDING UNDERLINE ---------- */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
-  var mobileNavLinks = Array.prototype.slice.call(document.querySelectorAll('.mobile-menu a'));
-  var underline = document.getElementById('nav-underline');
-  var navWrap = document.querySelector('.nav-links-wrap');
-  function moveUnderline(link){
-    if (!link) { underline.style.opacity = 0; return; }
-    var wrapRect = navWrap.getBoundingClientRect();
-    var linkRect = link.getBoundingClientRect();
-    underline.style.left = (linkRect.left - wrapRect.left) + 'px';
-    underline.style.width = linkRect.width + 'px';
-    underline.style.opacity = 1;
-  }
-  var navSections = navLinks.map(function(l){ return document.getElementById(l.dataset.target); });
-  if ('IntersectionObserver' in window) {
-    var ioNav = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          var id = entry.target.id;
-          var match = navLinks.find(function(l){ return l.dataset.target === id; });
-          navLinks.forEach(function(l){ l.classList.toggle('active', l === match); });
-          mobileNavLinks.forEach(function(l){ l.classList.toggle('active', l.dataset.target === id); });
-          moveUnderline(match);
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    navSections.forEach(function(s){ if (s) ioNav.observe(s); });
-  }
-  window.addEventListener('resize', function(){
-    var active = navLinks.find(function(l){ return l.classList.contains('active'); });
-    if (active) moveUnderline(active);
-  });
-
-  /* ---------- SCROLL PROGRESS ---------- */
-  var progressFill = document.getElementById('progress-fill');
-  function updateProgress(){
-    var el = document.documentElement;
-    var scrolled = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100;
-    progressFill.style.width = (isFinite(scrolled) ? scrolled : 0) + '%';
-  }
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
-
-  /* ---------- STACK TAG → PROJECT HIGHLIGHT ---------- */
-  document.querySelectorAll('.tree-items .tag[data-tech]').forEach(function(btn){
-    if (btn.tagName !== 'BUTTON') return;
-    btn.addEventListener('click', function(){
-      var tech = btn.dataset.tech;
-      var matches = document.querySelectorAll('.commit-tags .tag[data-tech="' + tech + '"]');
-      var projectsSection = document.getElementById('projects');
-      if (matches.length) {
-        var cards = [];
-        matches.forEach(function(m){
-          var card = m.closest('.commit-card');
-          if (cards.indexOf(card) === -1) cards.push(card);
-        });
-        cards.forEach(function(c){
-          c.classList.add('highlight');
-          setTimeout(function(){ c.classList.remove('highlight'); }, 1600);
-        });
-        cards[0].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-      } else {
-        projectsSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-      }
+    row.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var t=target(e);tx=t[0];ty=t[1];if(!raf)loop()});
+    row.addEventListener('pointerleave',hide);
+    row.addEventListener('focus',function(){
+      var r=idx.getBoundingClientRect(),b=row.getBoundingClientRect();
+      var x=r.width-fl.offsetWidth,y=b.top-r.top+b.height/2-fl.offsetHeight/2;
+      cx=tx=x;cy=ty=y;fl.style.translate=x+'px '+y+'px';show(i);
     });
+    row.addEventListener('blur',hide);
   });
+})();
 
-  /* ---------- EXPANDABLE PROJECT DETAILS ---------- */
-  document.querySelectorAll('.expand-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var card = btn.closest('.commit-card');
-      var open = card.classList.toggle('open');
-      btn.textContent = open ? '– hide' : '+ details';
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
+(function(){
+  var t=document.getElementById('track');
+  var items=document.querySelectorAll('.fan .card');
+  for(var n=0;n<2;n++)items.forEach(function(c){var k=c.cloneNode(true);if(n)k.setAttribute('aria-hidden','true'),k.tabIndex=-1;t.appendChild(k)});
+})();
 
-  /* ---------- COPY EMAIL ---------- */
-  var copyBtn = document.getElementById('copy-email');
-  function fallbackCopy(text){
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch(e) {}
-    document.body.removeChild(ta);
+var cb=document.getElementById('copy'),cs=document.getElementById('copy-status'),ct;
+function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok}
+function flash(ok){
+  clearTimeout(ct);
+  cb.classList.toggle('done',ok);cb.classList.toggle('fail',!ok);
+  cs.textContent=ok?'Email address copied':'Copy failed. The address is contact@jbre.dev';
+  ct=setTimeout(function(){cb.classList.remove('done','fail');cs.textContent=''},1800);
+}
+cb.addEventListener('click',function(){
+  var t='contact@jbre.dev';
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){flash(true)},function(){flash(fallbackCopy(t))});
+  else flash(fallbackCopy(t));
+});
+
+(function(){
+  var nav=document.querySelector('header.nav'),links=[].slice.call(document.querySelectorAll('.nav nav a')),
+      secs=links.map(function(l){return document.querySelector(l.getAttribute('href'))}),locked=false;
+  function mark(i){links.forEach(function(l,k){l.setAttribute('aria-current',k===i)})}
+  function update(){
+    nav.classList.toggle('scrolled',scrollY>24);
+    if(locked)return;
+    var cur=-1;
+    secs.forEach(function(s,k){if(s&&s.getBoundingClientRect().top<=140)cur=k});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)cur=secs.length-1;
+    mark(cur);
   }
-  copyBtn.addEventListener('click', function(){
-    var text = 'contact@jbre.dev';
-    function done(){
-      copyBtn.textContent = 'Copied!'; copyBtn.classList.add('copied');
-      setTimeout(function(){ copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }, 1600);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
-    } else { fallbackCopy(text); done(); }
-  });
-
-  /* ---------- FILE META (about.md) ---------- */
-  document.getElementById('file-meta').textContent =
-    'Last edited ' + new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + ' · ~1 min read';
-
-  /* ---------- FOOTER ROTATING STATUS ---------- */
-  var statusEl = document.getElementById('footer-status');
-  var phrases = ['Open to new projects', 'Probably knee-deep in an API right now', 'Down for a good tech chat', 'Slowly turning ideas into repos'];
-  var pIndex = 0;
-  if (!reduceMotion) {
-    setInterval(function(){
-      pIndex = (pIndex + 1) % phrases.length;
-      statusEl.style.opacity = 0;
-      setTimeout(function(){ statusEl.textContent = phrases[pIndex]; statusEl.style.opacity = 1; }, 300);
-    }, 4200);
-  }
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+  links.forEach(function(l,i){l.addEventListener('click',function(){locked=true;mark(i)})});
+  ['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(){if(locked){locked=false}},{passive:true})});
+})();
 </script>
-
 </body>
 </html>
