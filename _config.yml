@@ -1,0 +1,12 @@
+# GitHub Pages builds this branch with Jekyll. The site is plain HTML, CSS and
+# JavaScript without front matter, so Jekyll copies it unchanged. This file
+# only keeps development files out of the published site.
+exclude:
+  - README.md
+  - styleguide.md
+  - index2.html
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - scripts/
+  - node_modules/

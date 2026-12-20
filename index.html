@@ -2,1212 +2,150 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jbre, software developer</title>
-  <meta name="description"
-    content="Independent software developer in application development, backend engineering and AI integration.">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#F3F3F1" media="(prefers-color-scheme: light)">
+  <title>Jbre · Fullstack &amp; app developer</title>
+  <meta name="description" content="Jbre (unq0de) is a full-stack developer: mobile apps in React Native and Flutter, and backend work in Python with FastAPI and Django.">
+  <link rel="canonical" href="https://jbre.dev/">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Jbre (unq0de)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jbre, software developer">
-  <meta property="og:description"
-    content="Independent software developer in application development, backend engineering and AI integration.">
-  <meta name="twitter:card" content="summary">
-  <script
-    type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jbre","jobTitle":"Software developer","email":"mailto:contact@jbre.dev","sameAs":["https://github.com/Unq0de"],"knowsAbout":["Python","Flutter","React Native","Django REST Framework","PostgreSQL","API design","AI integration"]}</script>
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0C0E'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FF4D2E'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
-  <style>
-    :root {
-      --card: #F1F1EE;
-      --card-ink: #0B0C0E;
-      --card-mute: #6B6E76;
-      --bg: #0B0C0E;
-      --panel: #14161A;
-      --ink: #F1F1EE;
-      --muted: #8D9098;
-      --line: #24272D;
-      --hot: #FF4D2E;
-      --dot: #2B2E35;
-      --sans: 'Sora', system-ui, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, monospace;
-      --pad: clamp(20px, 4vw, 56px)
-    }
-
-    @media (prefers-color-scheme:light) {
-      :root {
-        --card: #101114;
-        --card-ink: #F3F3F1;
-        --card-mute: #9A9DA5;
-        --bg: #F3F3F1;
-        --panel: #FFFFFF;
-        --ink: #101114;
-        --muted: #666A72;
-        --line: #DDDDD8;
-        --hot: #E3361A;
-        --dot: #CFCFCA
-      }
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box
-    }
-
-    html {
-      scroll-behavior: auto
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 400 17px/1.6 var(--sans);
-      -webkit-font-smoothing: antialiased
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none
-    }
-
-    p {
-      margin: 0
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--hot);
-      outline-offset: 3px
-    }
-
-    ::selection {
-      background: var(--hot);
-      color: #fff
-    }
-
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 var(--pad)
-    }
-
-    .mono {
-      font-family: var(--mono);
-      font-size: 13px
-    }
-
-    header.nav {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 20;
-      padding: 18px 0;
-      mix-blend-mode: normal
-    }
-
-    .nav .wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center
-    }
-
-    .nav a {
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px
-    }
-
-    .nav nav {
-      display: flex;
-      gap: 26px
-    }
-
-    .nav nav a {
-      color: var(--muted);
-      transition: color .15s
-    }
-
-    .nav nav a:hover {
-      color: var(--ink)
-    }
-
-    /* hero */
-    .hero {
-      position: relative;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line)
-    }
-
-    #dots {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%
-    }
-
-    .hero .wrap {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: var(--pad);
-      align-items: center;
-      padding-top: 96px;
-      padding-bottom: 64px;
-      pointer-events: none
-    }
-
-    .hero a,
-    .hero button {
-      pointer-events: auto
-    }
-
-    h1 {
-      margin: 0;
-      font-weight: 800;
-      font-size: clamp(32px, 4.6vw, 64px);
-      line-height: 1.05;
-      letter-spacing: -.04em
-    }
-
-    h1 span {
-      background: linear-gradient(100deg, var(--hot), #FF9A3D);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent
-    }
-
-    .sub {
-      margin-top: 20px;
-      max-width: 30em;
-      color: var(--muted);
-      font-size: clamp(17px, 1.6vw, 20px)
-    }
-
-    .status {
-      margin-top: 28px;
-      display: inline-flex;
-      gap: 10px;
-      align-items: center;
-      padding: 8px 14px;
-      border: 1px solid var(--line);
-      border-radius: 100px;
-      background: color-mix(in srgb, var(--bg) 80%, transparent);
-      font-size: 14px
-    }
-
-    .status i {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2FD07A;
-      box-shadow: 0 0 0 4px rgba(47, 208, 122, .18)
-    }
-
-    .ascii {
-      font: 500 clamp(8px, 1.05vw, 12px)/1.05 var(--mono);
-      white-space: pre;
-      color: var(--hot);
-      text-align: right;
-      user-select: none;
-      margin: 0;
-      justify-self: end
-    }
-
-    @media (max-width:820px) {
-      .hero .wrap {
-        grid-template-columns: 1fr
-      }
-
-      .ascii {
-        justify-self: start;
-        text-align: left;
-        font-size: 9px
-      }
-    }
-
-    section.blk {
-      padding: clamp(72px, 10vw, 128px) 0 0
-    }
-
-    h2 {
-      margin: 0 0 32px;
-      font-weight: 800;
-      font-size: clamp(30px, 4.4vw, 54px);
-      letter-spacing: -.04em;
-      line-height: 1
-    }
-
-    h2 small {
-      font: 400 14px var(--mono);
-      color: var(--muted);
-      letter-spacing: 0;
-      margin-left: 12px;
-      vertical-align: middle
-    }
-
-    /* work index: bare ink rows, preview floats beside cursor */
-    .index {
-      position: relative
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px 24px;
-      padding: 28px 0;
-      border-top: 1px solid var(--line);
-      outline-offset: -2px
-    }
-
-    .index .row:last-of-type {
-      border-bottom: 1px solid var(--line)
-    }
-
-    .row h3 {
-      margin: 0;
-      font-weight: 800;
-      font-size: clamp(30px, 5.2vw, 64px);
-      line-height: 1;
-      letter-spacing: -.035em;
-      transition: opacity .2s
-    }
-
-    .row .yr {
-      font-weight: 500;
-      color: var(--muted);
-      font-size: 16px;
-      padding-top: .7em
-    }
-
-    .row .what {
-      grid-column: 1 / -1;
-      max-width: 36em;
-      color: var(--muted);
-      margin-top: 10px
-    }
-
-    .row .go {
-      grid-column: 1 / -1;
-      font-weight: 700;
-      font-size: 16px;
-      margin-top: 6px
-    }
-
-    .row .go span {
-      display: inline-block;
-      transition: transform .3s cubic-bezier(.16, 1, .3, 1)
-    }
-
-    .row:hover .go span,
-    .row:focus-visible .go span {
-      transform: translateX(6px)
-    }
-
-    .index.dim .row:not(.on) h3 {
-      opacity: .22
-    }
-
-    .float {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 300px;
-      background: var(--card);
-      color: var(--card-ink);
-      border-radius: 10px;
-      padding: 18px;
-      pointer-events: none;
-      z-index: 5;
-      opacity: 0;
-      transform: scale(.96);
-      transition: opacity .2s, transform .2s;
-      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .4);
-      will-change: translate
-    }
-
-    .float.show {
-      opacity: 1;
-      transform: scale(1)
-    }
-
-    .float .pv {
-      display: none
-    }
-
-    .float .pv.on {
-      display: block
-    }
-
-    .float b {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 12px
-    }
-
-    .float li {
-      list-style: none;
-      font-size: 14px;
-      line-height: 1.35;
-      padding: 7px 0;
-      border-top: 1px solid rgba(128, 128, 128, .28);
-      color: var(--card-ink)
-    }
-
-    .float ul {
-      margin: 0;
-      padding: 0
-    }
-
-    .float small {
-      display: block;
-      margin-top: 12px;
-      color: var(--card-mute);
-      font-size: 13px
-    }
-
-    @media (hover:none) {
-      .float {
-        display: none
-      }
-    }
-
-
-    /* gallery: adapted from 21st "Portfolio Gallery" (isaiahbjork) */
-    .gal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 8px
-    }
-
-    .pill {
-      display: inline-flex;
-      gap: 10px;
-      align-items: center;
-      background: var(--ink);
-      color: var(--bg);
-      padding: 12px 22px;
-      border-radius: 100px;
-      font-weight: 700;
-      font-size: 16px
-    }
-
-    .pill span {
-      transition: transform .25s
-    }
-
-    .pill:hover span {
-      transform: translateX(4px)
-    }
-
-    .gal {
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden
-    }
-
-    .fan {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      height: 320px;
-      padding-top: 70px;
-      margin: 0
-    }
-
-    .g {
-      flex: none;
-      width: 340px;
-      margin-left: -250px;
-      z-index: var(--z);
-      transform: perspective(5000px) rotateY(-45deg) translateY(calc(var(--y)*1px));
-      transition: transform .2s cubic-bezier(.25, .1, .25, 1)
-    }
-
-    .g:first-child {
-      margin-left: 0
-    }
-
-    .fan:has(.g:hover) .g,
-    .fan:has(.g:focus-visible) .g {
-      --y: 0 !important
-    }
-
-    .fan .g:hover,
-    .fan .g:focus-visible {
-      --y: -40 !important;
-      outline: 0
-    }
-
-    .card {
-      display: block;
-      aspect-ratio: 16/9;
-      border-radius: 8px;
-      background: var(--card);
-      color: var(--card-ink);
-      padding: 20px;
-      text-decoration: none;
-      box-shadow: rgba(0, 0, 0, .01) .8px 0 .8px, rgba(0, 0, 0, .03) 2.4px 0 2.4px, rgba(0, 0, 0, .08) 6.4px 0 6.4px, rgba(0, 0, 0, .25) 20px 0 20px;
-      transition: scale .3s;
-      overflow: hidden
-    }
-
-    .g:hover .card {
-      scale: 1.05
-    }
-
-    .card b {
-      display: block;
-      font-weight: 800;
-      font-size: 22px;
-      letter-spacing: -.03em;
-      line-height: 1.1
-    }
-
-    .card small {
-      display: block;
-      margin-top: 8px;
-      font-size: 14px;
-      color: var(--card-mute);
-      max-width: 12em
-    }
-
-    .card.slot {
-      background: transparent;
-      color: var(--muted);
-      border: 1.5px dashed var(--muted);
-      box-shadow: none
-    }
-
-    .card img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: left top
-    }
-
-    .mq {
-      display: block;
-      overflow: hidden;
-      padding: 16px 0
-    }
-
-    .mq .track {
-      display: flex;
-      gap: 16px;
-      width: max-content;
-      animation: marquee 30s linear infinite
-    }
-
-    .mq:hover .track {
-      animation-play-state: paused
-    }
-
-    .mq .card {
-      width: 300px
-    }
-
-    @keyframes marquee {
-      to {
-        transform: translateX(calc(-50% - 8px))
-      }
-    }
-
-    .fan {
-      display: none
-    }
-
-    .gal {
-      margin-top: 12px
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      .mq {
-        overflow-x: auto
-      }
-
-      .mq .track {
-        animation: none
-      }
-
-      .g,
-      .card {
-        transition: none
-      }
-    }
-
-    .gal-head h2 {
-      font-size: clamp(22px, 2.6vw, 30px);
-      margin: 0
-    }
-
-    section.blk+section.blk .gal-head {
-      margin-bottom: 12px
-    }
-
-    .stack {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      border-top: 1px solid var(--line)
-    }
-
-    .stack div {
-      padding: 22px 20px 22px 0;
-      border-bottom: 1px solid var(--line)
-    }
-
-    .stack dt {
-      font-weight: 600;
-      margin-bottom: 6px
-    }
-
-    .stack dd {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px
-    }
-
-    @media (max-width:820px) {
-      .stack {
-        grid-template-columns: 1fr 1fr
-      }
-    }
-
-    .about {
-      max-width: 34em;
-      font-size: clamp(20px, 2.4vw, 26px);
-      line-height: 1.42;
-      letter-spacing: -.015em
-    }
-
-    .about p+p {
-      margin-top: 1em;
-      color: var(--muted);
-      font-size: 18px
-    }
-
-    .mail {
-      display: inline-block;
-      font-weight: 800;
-      font-size: clamp(28px, 6.4vw, 88px);
-      line-height: 1;
-      letter-spacing: -.05em;
-      text-decoration: none;
-      word-break: break-all;
-      transition: color .15s
-    }
-
-    .mail:hover {
-      color: var(--hot)
-    }
-
-    .acts {
-      display: flex;
-      gap: 26px;
-      margin-top: 26px;
-      font-weight: 600;
-      font-size: 15px
-    }
-
-    .acts a:hover {
-      color: var(--hot)
-    }
-
-    .acts :focus-visible {
-      outline: 2px solid var(--hot);
-      outline-offset: 4px
-    }
-
-    footer {
-      margin-top: clamp(72px, 10vw, 128px);
-      padding: 24px 0 36px;
-      border-top: 1px solid var(--line);
-      color: var(--muted)
-    }
-
-    /* last sections: smaller, calmer */
-    .avail {
-      color: var(--muted);
-      font-size: 16px;
-      margin: 0 0 14px
-    }
-
-    #stack h2,
-    #about h2,
-    #contact h2 {
-      font-size: clamp(20px, 2.2vw, 26px);
-      margin-bottom: 22px
-    }
-
-    #stack,
-    #about,
-    #contact {
-      padding-top: clamp(56px, 7vw, 88px)
-    }
-
-    .stack dt {
-      font-size: 15px
-    }
-
-    .stack dd {
-      font-size: 14px
-    }
-
-    .stack div {
-      padding: 16px 16px 16px 0
-    }
-
-    .about {
-      font-size: 17px;
-      line-height: 1.6;
-      max-width: 34em
-    }
-
-    .about p+p {
-      font-size: 16px
-    }
-
-    .mail {
-      font-size: clamp(22px, 3.6vw, 40px);
-      letter-spacing: -.035em
-    }
-
-    .acts {
-      margin-top: 18px;
-      font-size: 14px
-    }
-
-    footer {
-      margin-top: clamp(56px, 7vw, 88px)
-    }
-
-    /* copy button */
-    .acts {
-      align-items: center
-    }
-
-    .acts button.copy {
-      all: unset;
-      box-sizing: border-box;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 16px 9px 12px;
-      border: 1px solid var(--line);
-      border-radius: 100px;
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--ink);
-      position: relative;
-      overflow: hidden;
-      transition: border-color .2s, color .2s, background-color .25s, transform .12s
-    }
-
-    .acts button.copy:hover {
-      border-color: var(--hot);
-      color: var(--hot)
-    }
-
-    .acts button.copy:active {
-      transform: scale(.96)
-    }
-
-    .acts button.copy:focus-visible {
-      outline: 2px solid var(--hot);
-      outline-offset: 3px
-    }
-
-    .copy .ico {
-      position: relative;
-      width: 16px;
-      height: 16px;
-      flex: none
-    }
-
-    .copy .ico svg {
-      position: absolute;
-      inset: 0;
-      width: 16px;
-      height: 16px;
-      transition: opacity .2s, transform .3s cubic-bezier(.16, 1, .3, 1)
-    }
-
-    .copy .i-check {
-      opacity: 0;
-      transform: scale(.5)
-    }
-
-    .copy .i-check path {
-      stroke-dasharray: 26;
-      stroke-dashoffset: 26
-    }
-
-    .copy .lbl {
-      position: relative;
-      display: grid;
-      overflow: hidden
-    }
-
-    .copy .lbl span {
-      grid-area: 1/1;
-      transition: transform .3s cubic-bezier(.16, 1, .3, 1), opacity .2s
-    }
-
-    .copy .l-b {
-      transform: translateY(110%);
-      opacity: 0
-    }
-
-    .acts button.copy.done {
-      border-color: #2FD07A;
-      color: #fff;
-      background: #1FA85F
-    }
-
-    .copy.done .i-copy {
-      opacity: 0;
-      transform: scale(.5) rotate(-20deg)
-    }
-
-    .copy.done .i-check {
-      opacity: 1;
-      transform: scale(1)
-    }
-
-    .copy.done .i-check path {
-      animation: draw .35s .08s cubic-bezier(.16, 1, .3, 1) forwards
-    }
-
-    .copy.done .l-a {
-      transform: translateY(-110%);
-      opacity: 0
-    }
-
-    .copy.done .l-b {
-      transform: translateY(0);
-      opacity: 1
-    }
-
-    .acts button.copy.fail {
-      border-color: var(--hot)
-    }
-
-    @keyframes draw {
-      to {
-        stroke-dashoffset: 0
-      }
-    }
-
-    .sr {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      .copy .i-check path {
-        stroke-dashoffset: 0;
-        animation: none !important
-      }
-    }
-
-    /* polish */
-    .skip {
-      position: fixed;
-      left: 16px;
-      top: -60px;
-      z-index: 50;
-      background: var(--ink);
-      color: var(--bg);
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      transition: top .15s
-    }
-
-    .skip:focus {
-      top: 12px
-    }
-
-    header.nav {
-      transition: background-color .25s, border-color .25s, backdrop-filter .25s;
-      border-bottom: 1px solid transparent
-    }
-
-    header.nav.scrolled {
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border-color: var(--line)
-    }
-
-    .nav nav a[aria-current="true"] {
-      color: var(--ink)
-    }
-
-    section.blk {
-      scroll-margin-top: 64px
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      html {
-        scroll-behavior: auto
-      }
-
-      * {
-        transition: none !important;
-        animation: none !important
-      }
-    }
-  </style>
+  <meta property="og:site_name" content="jbre.dev">
+  <meta property="og:url" content="https://jbre.dev/">
+  <meta property="og:title" content="Jbre · Fullstack &amp; app developer">
+  <meta property="og:description" content="Mobile apps in React Native and Flutter, backend work in Python with FastAPI and Django.">
+  <meta property="og:image" content="https://jbre.dev/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jbre, fullstack and app developer, at jbre.dev">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+
+  <script type="module" src="/assets/js/main.js"></script>
+  <link rel="modulepreload" href="/assets/js/modules/motion.js">
+  <link rel="modulepreload" href="/assets/js/modules/reactive.js">
+  <link rel="modulepreload" href="/assets/js/modules/theme.js">
+  <link rel="modulepreload" href="/assets/js/modules/stack-links.js">
+  <link rel="modulepreload" href="/assets/js/modules/github-live.js">
+  <link rel="modulepreload" href="/assets/js/modules/clipboard.js">
+  <link rel="modulepreload" href="/assets/js/modules/shortcuts.js">
+  <link rel="modulepreload" href="/assets/js/modules/toast.js">
+  <link rel="modulepreload" href="/assets/js/modules/meta.js">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jbre",
+    "alternateName": "unq0de",
+    "url": "https://jbre.dev/",
+    "email": "mailto:contact@jbre.dev",
+    "jobTitle": "Fullstack & app developer",
+    "sameAs": ["https://github.com/unq0de"],
+    "knowsAbout": ["Python", "FastAPI", "Django", "Django REST Framework", "Celery", "PostgreSQL", "Redis", "Supabase", "React Native", "Expo", "Flutter", "React", "TypeScript", "Gemini API", "Docker Compose", "Caddy", "systemd", "GitHub Actions", "Linux"]
+  }
+  </script>
 </head>
 
 <body>
-  <a class="skip" href="#work">Skip to content</a>
-  <header class="nav">
-    <div class="wrap"><a href="#top">Jbre</a>
-      <nav aria-label="Main"><a href="#work">Work</a><a href="#stack">Skills</a><a href="#about">About</a><a
-          href="#contact">Contact</a></nav>
-    </div>
-  </header>
+  <a class="skip-link" href="#projects">Skip to projects</a>
 
-  <main id="top">
-    <section class="hero">
-      <canvas id="dots" aria-hidden="true"></canvas>
-      <div class="wrap">
-        <div>
-          <h1>Practical software, from interface to API.</h1>
-          <p class="sub">Independent software developer in application development, backend engineering and AI
-            integration.</p>
-        </div>
-        <pre class="ascii" id="ascii" aria-hidden="true"></pre>
-      </div>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <h1 class="name" id="name" data-reactive data-rest="400" data-peak="900" data-sweep>Jbre</h1>
+      <p class="hero__line">Fullstack &amp; app developer · React Native, Flutter, Python/FastAPI · turning ideas into practical software.</p>
+      <p class="hero__now"><strong>Now:</strong> working out where AI is actually useful in an app, rather than bolted on because it’s possible.</p>
+      <ul class="hero__links">
+        <li><a href="https://github.com/unq0de">GitHub</a></li>
+        <li><a href="mailto:contact@jbre.dev">Email</a></li>
+        <li hidden><button class="linkish" type="button" data-shortcuts-open>Shortcuts<kbd class="key">H</kbd></button></li>
+        <li hidden><span class="theme" role="group" aria-label="Theme"><button class="theme__option" type="button" data-theme-set="light" aria-pressed="false">Light</button><span class="theme__slash" aria-hidden="true">/</span><button class="theme__option" type="button" data-theme-set="dark" aria-pressed="false">Dark</button></span></li>
+      </ul>
     </section>
 
-    <div class="wrap">
-      <section class="blk" id="work">
-        <h2>Work</h2>
-        <div class="index" id="index">
-          <a class="row" href="https://github.com/unq0de/statement_ai" target="_blank" rel="noopener" data-pv="0">
-            <h3>Statement AI</h3><span class="yr">2026</span>
-            <p class="what">An AI-powered backend that extracts, categorizes and analyzes transactions from PDF bank
-              statements. Built with Django REST Framework, PostgreSQL and Google Gemini, with JWT authentication,
-              multi-user data isolation and Docker-based deployment.</p>
-            <span class="go">View source <span>→</span></span>
-          </a>
-          <a class="row" href="https://github.com/unq0de/linux-cheatsheet" target="_blank" rel="noopener" data-pv="1">
-            <h3>Linux Cheat Sheet</h3><span class="yr">2026</span>
-            <p class="what">A single-file Linux and Bash command reference covering permissions, processes, systemd and
-              troubleshooting.</p>
-            <span class="go">View source <span>→</span></span>
-          </a>
-          <div class="float" id="float" aria-hidden="true">
-            <div class="pv">
-              <b>Statement AI</b>
-              <ul>
-                <li>AI transaction extraction and categorization</li>
-                <li>JWT auth, multi-user data isolation</li>
-                <li>PDF document processing</li>
-                <li>Automated background maintenance</li>
-              </ul>
-              <small>Python, Django REST Framework, PostgreSQL, Docker, Gemini</small>
-            </div>
-            <div class="pv">
-              <b>Linux Cheat Sheet</b>
-              <ul>
-                <li>chmod octal calculator</li>
-                <li>Kill-signals table</li>
-                <li>Troubleshooting matrix</li>
-                <li>Progress checklist</li>
-              </ul>
-              <small>Linux, Bash</small>
-            </div>
-          </div>
-        </div>
+    <div class="split">
+      <section class="section" id="projects" aria-labelledby="projects-title" tabindex="-1">
+        <h2 id="projects-title">Projects</h2>
+        <ul class="work">
+          <li>
+            <a class="work__row" href="https://github.com/unq0de/server-management" data-repo="server-management" data-work="python fastapi javascript caddy systemd linux">
+              <span class="work__head"><span class="work__name">Server Management</span><svg class="work__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></span>
+              <span class="work__desc">A web dashboard for a home Debian or Ubuntu server: services, files, shares, virtual machines, firewall and updates from the browser.</span>
+              <span class="work__tech">Python · FastAPI · Alpine.js · Caddy · systemd</span>
+              <span class="work__live" data-live hidden></span>
+              <span class="work__commit" data-commit hidden><span><span class="work__commit-text">Latest commit: <span data-commit-message></span></span></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="work__row" href="https://github.com/unq0de/statement_ai" data-repo="statement_ai" data-work="python django drf celery redis postgresql gemini">
+              <span class="work__head"><span class="work__name">Statement AI</span><svg class="work__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></span>
+              <span class="work__desc">Takes a bank statement PDF, has Gemini pull out and categorize the transactions, and serves them through a REST API.</span>
+              <span class="work__tech">Python · Django REST Framework · Celery · Redis · PostgreSQL · Gemini</span>
+              <span class="work__live" data-live hidden></span>
+              <span class="work__commit" data-commit hidden><span><span class="work__commit-text">Latest commit: <span data-commit-message></span></span></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="work__row" href="https://github.com/unq0de/linux-cheatsheet" data-repo="linux-cheatsheet" data-work="linux">
+              <span class="work__head"><span class="work__name">Linux Cheatsheet</span><svg class="work__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></span>
+              <span class="work__desc">The Linux and Bash reference I kept rewriting for myself, cleaned up and put online.</span>
+              <span class="work__tech">Linux · Bash · Zsh</span>
+              <span class="work__live" data-live hidden></span>
+              <span class="work__commit" data-commit hidden><span><span class="work__commit-text">Latest commit: <span data-commit-message></span></span></span></span>
+            </a>
+          </li>
+        </ul>
       </section>
 
-
-      <section class="blk" id="gallery" aria-labelledby="h-gal">
-        <div class="gal-head">
-          <h2 id="h-gal" style="margin:0">More work</h2>
-          <a class="pill" href="https://github.com/Unq0de" target="_blank" rel="noopener">All repos
-            <span>&rarr;</span></a>
-        </div>
-        <div class="gal">
-          <div class="fan">
-            <div class="g" style="--z:4;--y:0"><a class="card" href="https://github.com/unq0de/statement_ai"
-                target="_blank" rel="noopener"><b>Statement AI</b><small>AI-powered bank statement
-                  processing</small></a></div>
-            <div class="g" style="--z:3;--y:20"><a class="card" href="https://github.com/unq0de/linux-cheatsheet"
-                target="_blank" rel="noopener"><b>Linux Cheat Sheet</b><small>Linux and Bash command
-                  reference</small></a></div>
-            <div class="g" style="--z:2;--y:40"><a class="card slot" href="#contact"><b>Open slot</b><small>Application
-                  or backend</small></a></div>
-            <div class="g" style="--z:1;--y:20"><a class="card slot" href="#contact"><b>Open slot</b><small>AI
-                  integration project</small></a></div>
-          </div>
-          <div class="mq" aria-label="Projects">
-            <div class="track" id="track"></div>
-          </div>
-        </div>
-      </section>
-
-
-      <section class="blk" id="stack">
-        <h2>Skills</h2>
+      <section class="section" id="stack" aria-labelledby="stack-title">
+        <h2 id="stack-title">Stack</h2>
         <dl class="stack">
-          <div>
-            <dt>Languages</dt>
-            <dd>Python, Dart, TypeScript, JavaScript, Bash</dd>
-          </div>
-          <div>
-            <dt>Apps</dt>
-            <dd>Flutter, React Native, Expo, Fluent UI. Mobile, desktop and cross-platform</dd>
-          </div>
-          <div>
-            <dt>Backend</dt>
-            <dd>Django, Django REST Framework, REST API design, JWT authentication, API integration</dd>
-          </div>
-          <div>
-            <dt>Data</dt>
-            <dd>PostgreSQL, Supabase, database design, GDPR-oriented development, PDF data extraction</dd>
-          </div>
-          <div>
-            <dt>AI integration</dt>
-            <dd>Google Gemini API, LLM integration, automated data extraction, categorization and analysis</dd>
-          </div>
-          <div>
-            <dt>Tooling</dt>
-            <dd>Git and GitHub, Docker Compose, Linux, SSH, Raspberry Pi, VS Code, Android Studio, GitHub Copilot</dd>
-          </div>
+          <div><dt>Backend</dt><dd><span data-tech="python">Python</span>, <span data-tech="fastapi">FastAPI</span>, <span data-tech="django">Django</span>, <span data-tech="drf">Django REST Framework</span>, <span data-tech="celery">Celery</span>, <span data-tech="postgresql">PostgreSQL</span>, <span data-tech="redis">Redis</span>, <span data-tech="supabase">Supabase</span></dd></div>
+          <div><dt>Mobile</dt><dd><span data-tech="react-native">React Native</span>, <span data-tech="expo">Expo</span>, <span data-tech="flutter">Flutter</span></dd></div>
+          <div><dt>Web</dt><dd><span data-tech="react">React</span>, <span data-tech="typescript">TypeScript</span>, <span data-tech="tailwind">Tailwind CSS</span>, <span data-tech="vite">Vite</span>, <span data-tech="javascript">plain JavaScript</span> <span class="stack__note">· when that’s enough</span></dd></div>
+          <div><dt>AI</dt><dd><span data-tech="gemini">Gemini API</span> <span class="stack__note">· mostly for extracting structured data from messy input</span></dd></div>
+          <div><dt>Infra</dt><dd><span data-tech="compose">Docker Compose</span>, <span data-tech="caddy">Caddy</span>, <span data-tech="systemd">systemd</span>, <span data-tech="github-actions">GitHub Actions</span>, <span data-tech="linux">Linux</span></dd></div>
         </dl>
+        <p class="stack__hint" data-stack-hint hidden>Hover a project to see what it’s built with.</p>
       </section>
-
-      <section class="blk" id="about">
-        <h2>About</h2>
-        <div class="about">
-          <p>I'm an independent software developer building modern, practical and user-focused software. My work spans
-            application development, backend engineering, API design, database architecture and AI-powered solutions.
-          </p>
-          <p>I take a product-oriented approach, with clean architecture, usability, security and maintainability coming
-            first. I pick up new technologies quickly, enjoy solving hard technical problems, and like turning ideas
-            into working applications, especially where AI and developer tooling are involved.</p>
-        </div>
-      </section>
-
-      <section class="blk" id="contact">
-        <h2>Contact</h2>
-        <p class="avail">Available for new projects. Send a short description of what you need.</p>
-        <a class="mail" href="mailto:contact@jbre.dev">contact@jbre.dev</a>
-        <div class="acts"><button id="copy" class="copy" type="button" aria-label="Copy email address">
-            <span class="ico" aria-hidden="true">
-              <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="11" height="11" rx="2.5" />
-                <path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" />
-              </svg>
-              <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-            </span>
-            <span class="lbl"><span class="l-a">Copy address</span><span class="l-b"
-                aria-hidden="true">Copied</span></span>
-          </button>
-          <span class="sr" id="copy-status" role="status" aria-live="polite"></span><a href="https://github.com/Unq0de"
-            target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </section>
-      <footer class="mono">© <span id="y"></span> Jbre</footer>
     </div>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="contact__lead">Questions, ideas, or something you’d like to talk about? Feel free to get in touch.</p>
+      <a class="contact__email" href="mailto:contact@jbre.dev" data-copy-email data-copy-user="contact" data-copy-domain="jbre.dev" data-reactive data-rest="500" data-peak="850" aria-describedby="copy-note">contact@jbre.dev</a>
+      <p class="contact__note" id="copy-note" data-copy-note hidden>Click to copy it, or <a href="mailto:contact@jbre.dev">open your mail app</a>.</p>
+    </section>
   </main>
 
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function cssv(n) {return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+  <footer class="site-footer">
+    <p>© <span data-year>2026</span> Jbre · <a href="https://github.com/unq0de/portfolio">Source of this site</a></p>
+  </footer>
 
-    /* dot grid that lights up around the cursor */
-    (function () {
-      var c = document.getElementById('dots'), x = c.getContext('2d'), hero = c.parentNode, W, H, dpr, mx = -999, my = -999, sx = -999, sy = -999, GAP = 30, t0 = 0, run = true;
-      function size() {dpr = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0)}
-      size(); addEventListener('resize', size);
-      hero.addEventListener('pointermove', function (e) {var r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top});
-      hero.addEventListener('pointerleave', function () {mx = my = -999});
-      new IntersectionObserver(function (e) {run = e[0].isIntersecting; if (run) requestAnimationFrame(draw)}).observe(hero);
-      function draw(t) {
-        if (!run) return;
-        var dot = cssv('--dot'), hot = cssv('--hot');
-        if (sx < -900) {sx = mx; sy = my} else {sx += (mx - sx) * .18; sy += (my - sy) * .18}
-        x.clearRect(0, 0, W, H);
-        for (var i = GAP / 2; i < W; i += GAP)for (var j = GAP / 2; j < H; j += GAP) {
-          var d = Math.hypot(i - sx, j - sy), k = Math.max(0, 1 - d / 220), amb = reduce ? 0 : (Math.sin(i * .012 + j * .009 + t * .0006) + 1) * .12;
-          x.fillStyle = k > .02 ? hot : dot; x.globalAlpha = k > .02 ? .25 + k * .75 : .55 + amb;
-          x.beginPath(); x.arc(i, j, 1.3 + k * 3.2, 0, 6.283); x.fill();
-        }
-        x.globalAlpha = 1;
-        if (!reduce) requestAnimationFrame(draw);
-      }
-      requestAnimationFrame(draw);
-      if (reduce) hero.addEventListener('pointermove', function () {requestAnimationFrame(draw)});
-    })();
+  <p class="toast" role="status" data-toast></p>
 
-    /* ASCII shimmer of the word JBRE */
-    (function () {
-      var el = document.getElementById('ascii'), cols = 44, rows = 13, ramp = ' .:-=+*#%@', m = document.createElement('canvas');
-      m.width = cols; m.height = rows; var g = m.getContext('2d');
-      g.fillStyle = '#000'; g.fillRect(0, 0, cols, rows); g.fillStyle = '#fff'; g.font = '800 15px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('JBRE', cols / 2, rows / 2 + 1);
-      var d = g.getImageData(0, 0, cols, rows).data;
-      function frame(t) {
-        var s = '';
-        for (var r = 0; r < rows; r++) {
-          for (var c = 0; c < cols; c++) {
-            var v = d[(r * cols + c) * 4] / 255, w = reduce ? 0 : Math.sin(c * .35 + r * .5 + t * .002) * .5 + .5;
-            var n = v > .35 ? Math.min(9, Math.round(6 + v * 3)) : Math.round(w * w * 2.2);
-            s += ramp[n]
-          } s += '\n'
-        }
-        el.textContent = s;
-        if (!reduce) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    })();
-
-    (function () {
-      var idx = document.getElementById('index'), fl = document.getElementById('float'),
-        pvs = fl.querySelectorAll('.pv'), rows = idx.querySelectorAll('.row'),
-        reduce = matchMedia('(prefers-reduced-motion: reduce)').matches,
-        tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-      function show(i, x, y) {
-        rows.forEach(function (r, k) {r.classList.toggle('on', k === i)});
-        pvs.forEach(function (p, k) {p.classList.toggle('on', k === i)});
-        idx.classList.add('dim'); fl.classList.add('show');
-        if (x != null) {tx = x; ty = y; if (!raf) loop()}
-      }
-      function hide() {idx.classList.remove('dim'); fl.classList.remove('show'); rows.forEach(function (r) {r.classList.remove('on')})}
-      function target(e) {
-        var r = idx.getBoundingClientRect();
-        return [Math.min(e.clientX - r.left + 24, r.width - fl.offsetWidth), e.clientY - r.top - fl.offsetHeight / 2];
-      }
-      function loop() {
-        cx += (tx - cx) * (reduce ? 1 : .14); cy += (ty - cy) * (reduce ? 1 : .14);
-        fl.style.translate = cx + 'px ' + cy + 'px';
-        raf = (Math.abs(tx - cx) > .3 || Math.abs(ty - cy) > .3) ? requestAnimationFrame(loop) : null;
-      }
-      rows.forEach(function (row, i) {
-        row.addEventListener('pointerenter', function (e) {
-          if (e.pointerType === 'touch') return;
-          var t = target(e); if (!fl.classList.contains('show')) {cx = t[0]; cy = t[1]}
-          show(i, t[0], t[1]);
-        });
-        row.addEventListener('pointermove', function (e) {if (e.pointerType === 'touch') return; var t = target(e); tx = t[0]; ty = t[1]; if (!raf) loop()});
-        row.addEventListener('pointerleave', hide);
-        row.addEventListener('focus', function () {
-          var r = idx.getBoundingClientRect(), b = row.getBoundingClientRect();
-          var x = r.width - fl.offsetWidth, y = b.top - r.top + b.height / 2 - fl.offsetHeight / 2;
-          cx = tx = x; cy = ty = y; fl.style.translate = x + 'px ' + y + 'px'; show(i);
-        });
-        row.addEventListener('blur', hide);
-      });
-    })();
-
-    (function () {
-      var t = document.getElementById('track');
-      var items = document.querySelectorAll('.fan .card');
-      for (var n = 0; n < 2; n++)items.forEach(function (c) {var k = c.cloneNode(true); if (n) k.setAttribute('aria-hidden', 'true'), k.tabIndex = -1; t.appendChild(k)});
-    })();
-
-    var cb = document.getElementById('copy'), cs = document.getElementById('copy-status'), ct;
-    function fallbackCopy(t) {var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); var ok = false; try {ok = document.execCommand('copy')} catch (e) { } document.body.removeChild(a); return ok}
-    function flash(ok) {
-      clearTimeout(ct);
-      cb.classList.toggle('done', ok); cb.classList.toggle('fail', !ok);
-      cs.textContent = ok ? 'Email address copied' : 'Copy failed. The address is contact@jbre.dev';
-      ct = setTimeout(function () {cb.classList.remove('done', 'fail'); cs.textContent = ''}, 1800);
-    }
-    cb.addEventListener('click', function () {
-      var t = 'contact@jbre.dev';
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () {flash(true)}, function () {flash(fallbackCopy(t))});
-      else flash(fallbackCopy(t));
-    });
-
-    (function () {
-      var nav = document.querySelector('header.nav'), links = [].slice.call(document.querySelectorAll('.nav nav a')),
-        secs = links.map(function (l) {return document.querySelector(l.getAttribute('href'))}), locked = false;
-      function mark(i) {links.forEach(function (l, k) {l.setAttribute('aria-current', k === i)})}
-      function update() {
-        nav.classList.toggle('scrolled', scrollY > 24);
-        if (locked) return;
-        var cur = -1;
-        secs.forEach(function (s, k) {if (s && s.getBoundingClientRect().top <= 140) cur = k});
-        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = secs.length - 1;
-        mark(cur);
-      }
-      addEventListener('scroll', update, {passive: true}); addEventListener('resize', update); update();
-      links.forEach(function (l, i) {
-        l.addEventListener('click', function (e) {
-          e.preventDefault();
-
-          locked = true;
-          mark(i);
-
-          var target = secs[i];
-          if (!target) {locked = false; return }
-
-          var start = window.scrollY;
-          var end = target.getBoundingClientRect().top + window.scrollY - 64;
-          var distance = end - start;
-
-          var duration = 900; // Dynamisch: ca. 450–900 ms
-          var startTime = null;
-
-          function animate(timestamp) {
-            if (!startTime) startTime = timestamp;
-
-            var progress = Math.min((timestamp - startTime) / duration, 1);
-            var ease = progress < 0.5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
-            window.scrollTo(0, start + distance * ease);
-
-            if (progress < 1) {
-              requestAnimationFrame(animate);
-            } else {
-              locked = false;
-              update();
-            }
-          }
-
-          requestAnimationFrame(animate);
-        });
-      });
-
-      ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
-        addEventListener(ev, function () {
-          if (locked) locked = false;
-        }, {passive: true});
-      });
-    })();
-  </script>
+  <dialog class="shortcuts" aria-labelledby="shortcuts-title" data-shortcuts>
+    <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+    <dl class="shortcuts__list">
+      <dt><kbd class="key">G</kbd></dt><dd>Open GitHub</dd>
+      <dt><kbd class="key">E</kbd></dt><dd>Copy email address</dd>
+      <dt><kbd class="key">P</kbd></dt><dd>Jump to projects</dd>
+      <dt><kbd class="key">T</kbd></dt><dd>Switch light and dark</dd>
+      <dt><kbd class="key">H</kbd></dt><dd>Show or hide this list</dd>
+    </dl>
+    <label class="shortcuts__toggle"><input type="checkbox" data-shortcuts-enabled checked> Shortcuts on</label>
+    <form method="dialog"><button class="button" type="submit" autofocus>Close</button></form>
+  </dialog>
 </body>
 
 </html>
