@@ -1,0 +1,386 @@
+/* jbre.dev
+   Plain type, one accent colour, light or dark following the device.
+   The interaction is the personality: a name that responds to the pointer
+   and a stack that lights up with the projects. */
+
+@layer reset, base, components;
+
+/* Mona Sans, self-hosted (SIL OFL, licence in /assets/fonts). The fallback
+   face is metric-matched so the swap barely moves the layout. */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("../fonts/mona-sans-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Mona Sans";
+  src: url("../fonts/mona-sans-latin-ext.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Mona Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto");
+  size-adjust: 103.9%;
+  ascent-override: 104.91%;
+  descent-override: 30.8%;
+  line-gap-override: 0%;
+}
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  img, svg { display: block; max-width: 100%; }
+  input, button { font: inherit; color: inherit; }
+  ul, ol { padding: 0; list-style: none; }
+  table { border-collapse: collapse; }
+  [hidden] { display: none !important; }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #f6f6f6;
+    --text: #111111;
+    --muted: #555555;
+    --rule: #e5e5e5;
+    --field: #858585;
+    --accent: #2747d6;
+    --on-accent: #ffffff;
+    --font: "Mona Sans", "Mona Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --column: 64rem;
+  }
+  /* Dark: follows the device unless the visitor picked a theme (theme.js). */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #111111;
+      --surface: #1a1a1a;
+      --text: #ededed;
+      --muted: #a3a3a3;
+      --rule: #2a2a2a;
+      --field: #757575;
+      --accent: #8fa6ff;
+      --on-accent: #111111;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --text: #ededed;
+    --muted: #a3a3a3;
+    --rule: #2a2a2a;
+    --field: #757575;
+    --accent: #8fa6ff;
+    --on-accent: #111111;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 100%;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  body {
+    min-height: 100svh;
+    padding: clamp(1.25rem, 0.75rem + 2vw, 2.25rem) 1.25rem 3rem;
+    font-size: 1.0625rem;
+  }
+
+  main, .site-footer {
+    max-width: var(--column);
+    margin-inline: auto;
+  }
+
+  h1, h2, h3 { font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.125rem; }
+  h3 { font-size: 1.0625rem; }
+
+  p + p { margin-top: 1em; }
+  strong { font-weight: 600; }
+
+  a {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+
+  ::selection { background: var(--accent); color: var(--on-accent); }
+
+  code, kbd, samp { font-family: var(--mono); font-size: 0.875em; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg);
+    color: var(--accent);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus { transform: none; }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .muted { color: var(--muted); }
+
+  /* 404 page */
+  .intro__line { margin-top: 1.25rem; }
+  .intro__links { margin-top: 1.25rem; }
+
+  /* Hero: the name reacts to the pointer (name.js) through --w. */
+  .hero { margin-top: clamp(2rem, 1rem + 6vw, 6rem); }
+  .name {
+    font-size: clamp(5.5rem, 2.5rem + 17vw, 13.5rem);
+    font-weight: 400;
+    line-height: 0.85;
+    letter-spacing: -0.045em;
+    margin-left: -0.02em;
+    touch-action: pan-y;
+  }
+  /* Letters split by reactive.js; their weight follows the pointer. */
+  [data-reactive] .r { font-weight: var(--w); }
+  .hero__line {
+    max-width: 38rem;
+    margin-top: 1.75rem;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+    line-height: 1.5;
+  }
+  .hero__now { margin-top: 0.75rem; color: var(--muted); }
+  .hero__now strong { color: var(--text); }
+  .hero__links { display: flex; flex-wrap: wrap; align-items: center; margin-top: 1.25rem; }
+  .hero__links li { display: flex; align-items: center; }
+  .hero__links li + li::before { content: "·"; margin-inline: 0.5rem; color: var(--muted); }
+
+  /* A button that reads as a link: for in-page actions next to real links. */
+  .linkish {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .linkish:hover { text-decoration-thickness: 2px; }
+  .linkish .key { margin-left: 0.4rem; }
+
+  /* Light / Dark (theme.js): text like the links beside it. The active
+     theme is bold text; the other one is a link-styled button. */
+  .theme { display: inline-flex; align-items: baseline; }
+  .theme__slash { margin-inline: 0.35rem; color: var(--muted); }
+  .theme__option {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .theme__option:hover { text-decoration-thickness: 2px; }
+  .theme__option[aria-pressed="true"] { color: var(--text); font-weight: 600; text-decoration: none; cursor: default; }
+
+  /* While the theme switches, every colour fades instead of snapping. */
+  .is-theming, .is-theming *, .is-theming *::before {
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s, text-decoration-color 0.3s, transform 0.2s, opacity 0.2s !important;
+  }
+
+  .key {
+    display: inline-block;
+    min-width: 1.5rem;
+    padding: 0 0.35rem;
+    border: 1px solid var(--field);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35rem;
+    text-align: center;
+  }
+
+  /* Sections */
+  .section, .split { margin-top: clamp(4rem, 2.5rem + 5vw, 7rem); }
+  .section h2 { margin-bottom: 0.75rem; color: var(--muted); font-size: 1rem; font-weight: 500; }
+  @media (min-width: 60rem) {
+    .split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 4.5rem; align-items: start; }
+    .split > .section { margin-top: 0; }
+  }
+
+  /* Projects: each row is one link to the repository. */
+  .work { border-top: 1px solid var(--rule); }
+  .work li { border-bottom: 1px solid var(--rule); }
+  .work__row {
+    display: block;
+    margin-inline: -0.75rem;
+    padding: 1.25rem 0.75rem;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.2s, opacity 0.2s;
+  }
+  .work__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .work__name { font-size: 1.25rem; font-weight: 600; transition: color 0.2s; }
+  .work__arrow { flex: none; width: 1.125rem; height: 1.125rem; color: var(--muted); transition: transform 0.2s, color 0.2s; }
+  .work__desc { display: block; margin-top: 0.35rem; }
+  .work__tech { display: block; margin-top: 0.5rem; color: var(--muted); font-size: 0.9375rem; }
+  .work__row:hover, .work__row:focus-visible, .work__row.is-lit { background: var(--surface); }
+  .work__row:hover .work__name, .work__row:focus-visible .work__name { color: var(--accent); }
+  .work__row:hover .work__arrow, .work__row:focus-visible .work__arrow { color: var(--accent); transform: translate(3px, -3px); }
+  .work__row.is-dim { opacity: 0.4; }
+
+  /* Live GitHub data (github-live.js). The latest commit opens on hover. */
+  .work__live { display: block; margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; }
+  .work__commit { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s; }
+  .work__commit > span { overflow: hidden; }
+  .work__commit-text {
+    display: block;
+    padding-top: 0.35rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+  .work__row:hover .work__commit, .work__row:focus-visible .work__commit { grid-template-rows: 1fr; }
+  @media (hover: none) {
+    .work__commit { grid-template-rows: 1fr; }
+  }
+
+  /* Stack: technologies a project uses get a dotted underline (stack-links.js). */
+  .stack div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 1.5rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .stack div:last-child { border-bottom: 1px solid var(--rule); }
+  .stack dt { font-weight: 600; }
+  .stack dd { margin: 0; }
+  .stack__note { color: var(--muted); }
+  .stack [data-tech] { transition: color 0.2s, text-decoration-color 0.2s; }
+  @media (hover: hover) {
+    .stack .has-work {
+      text-decoration: underline dotted var(--muted);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      cursor: default;
+    }
+  }
+  .stack .is-lit { color: var(--accent); text-decoration-color: var(--accent); }
+  .stack__hint { margin-top: 0.75rem; color: var(--muted); font-size: 0.875rem; }
+  @media (min-width: 36rem) {
+    .stack div { grid-template-columns: 6.5rem minmax(0, 1fr); }
+  }
+
+  /* Buttons: plain and bordered. */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--field);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .button:hover { border-color: var(--text); }
+  .button:disabled { cursor: progress; color: var(--muted); }
+  .button--small { padding: 0.15rem 0.55rem; font-size: 0.875rem; }
+
+  /* Contact */
+  .contact__lead { font-size: 1.125rem; }
+  .contact__email { display: inline-block; margin-top: 1rem; font-size: clamp(1.5rem, 0.9rem + 3vw, 2.75rem); font-weight: 500; letter-spacing: -0.02em; }
+  .contact__note { margin-top: 0.5rem; color: var(--muted); font-size: 0.9375rem; }
+
+  /* Toast (toast.js) */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 10;
+    max-width: calc(100% - 2.5rem);
+    padding: 0.55rem 0.9rem;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.9375rem;
+    opacity: 0;
+    transform: translate(-50%, 0.5rem);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Shortcut list (shortcuts.js) */
+  .shortcuts {
+    width: min(24rem, calc(100% - 2.5rem));
+    margin: auto;
+    padding: 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .shortcuts::backdrop { background: rgb(0 0 0 / 0.4); }
+  .shortcuts h2 { font-size: 1.125rem; }
+  .shortcuts__list {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.6rem 1rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+  .shortcuts__list dd { margin: 0; }
+  .shortcuts__toggle { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; color: var(--muted); font-size: 0.9375rem; }
+  .shortcuts__toggle input { accent-color: var(--accent); }
+  .shortcuts form { margin-top: 1.25rem; }
+
+  /* Footer */
+  .site-footer {
+    margin-top: clamp(4rem, 3rem + 3vw, 6rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+}

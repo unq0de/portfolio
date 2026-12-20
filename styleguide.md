@@ -1,256 +1,265 @@
-# jbre.dev — Style Guide
+# jbre.dev style guide
 
-Referenzdokument für die Weiterentwicklung von jbre.dev. Ziel: Jede neue Section,
-jedes neue Projekt oder jede Anpassung soll sich anfühlen, als wäre sie von Anfang
-an Teil der Seite gewesen — nicht wie ein nachträglich draufgeklebtes Feature.
+Reference for further work on jbre.dev. Every new project, section or change
+should look as if it had always been part of the page.
 
-Diese Datei ist bewusst technisch/konkret gehalten, damit sie als Kontext für
-zukünftige Claude-Chats funktioniert: Design-Tokens, Komponenten-Patterns und
-Content-Regeln, keine Marketing-Prosa.
+This file is deliberately concrete so it also works as context for future
+sessions: the idea, the tokens, the patterns and the rules.
 
----
-
-## 1. Konzept
-
-**"Developer Terminal" — eine Portfolio-Seite, die aussieht, als würde sie in
-einem Code-Editor / einer Shell laufen.**
-
-Das zieht sich durch die ganze Seite:
-- Section-Labels sehen aus wie Code-Kommentare: `// stack`, `// projects`, `// about`
-- Die Hero-Section ist ein simuliertes Terminal-Fenster (`me.sh`) mit Tippanimation
-- Projekte werden wie Git-Commits dargestellt: Hash + Jahr (`#a3f9c1d 2026`)
-- Der About-Abschnitt ist als README-Datei im Code-Editor-Stil aufgebaut (`about.md`)
-- Der Kontaktbereich sieht aus wie ein Terminal-Befehl (`$ mailto contact@jbre.dev`)
-- Monospace-Schrift durchgängig, auch im Fließtext — keine Antiqua/Grotesk-Mischung
-
-**Faustregel für neue Inhalte:** Wenn ein Feature nicht plausibel als Datei,
-Kommandozeile, Commit oder Code-Kommentar dargestellt werden könnte, passt es
-wahrscheinlich nicht zum Konzept.
+> Version 3 (December 2026). Replaces the "Cross-Section" design (paper, ink
+> and a red cut line), which read as AI-generated. That version is not in Git;
+> the one before it, "Developer Terminal", is in commit `642b866`. An earlier
+> draft of v3 had in-page project demos (an API replay and a cheatsheet
+> search); they were removed as not worth the space.
 
 ---
 
-## 2. Design-Tokens
+## 1. The idea
 
-Alle Werte als CSS Custom Properties auf `:root`, mit Light-Theme-Override via
-`html[data-theme="light"]`.
+**A developer's own homepage that responds when you use it.**
 
-### Farben — Dark (Standard)
-```css
---bg:            #0D0F12   /* Seitenhintergrund */
---bg-alt:        #15181D   /* Cards, Fenster, Sections */
---bg-raised:     #1B1F26   /* Erhöhte Elemente: Nav-Buttons, Tags, Tabs */
---border:        #262B33   /* Standard-Rahmen */
---border-soft:   #1E222A   /* Dezente Trenner (Section-Divider, Footer) */
---text:          #E7E9EC   /* Haupttext */
---text-muted:    #99A1AE   /* Sekundärtext, Beschreibungen */
---accent:        #E8A33D   /* Orange/Amber — primäre Akzentfarbe */
---accent-contrast: #0D0F12 /* Text auf Accent-Flächen */
---accent-blue:   #5FA8D3   /* Sekundärakzent — Links, Keys, aktive Nav */
---accent-rose:   #D97AA0   /* Tertiärakzent — Commit-Hashes, Arrays */
+- It looks like a person made it: plain type, links that look like links, no
+  decoration, very little text.
+- The personality comes from a few precise, professional interactions, not
+  from decoration or toys:
+  - **The name** gets heavier near the cursor or a finger (Mona Sans's
+    variable weight), with one sweep across it on load.
+  - **Projects and stack are connected:** hovering or focusing a project
+    lights up the technologies it uses; hovering a technology lights up the
+    project that uses it.
+  - Project rows respond as one link: background, cobalt name, the arrow moves.
+  - **Live GitHub data** on each project: last update, stars, and the latest
+    commit message, which opens on hover.
+  - **The email** reacts like the name, and clicking it copies it with a sweep.
+  - **Keyboard shortcuts** (G, E, P, T, H) and a **Light / Dark** choice.
+- Everything shown is real and public.
+- **No header, no logo lockup.** A mark next to a handle in a top bar read as
+  generic template design and was removed. The name is the header.
+
+**Rule of thumb:** if a new element exists to look impressive rather than to
+say or do something, leave it out.
+
+### Things that make a page look AI-generated (avoid all of them)
+- Cream or "paper" backgrounds with an orange or red accent.
+- Tiny uppercase monospace labels with wide letter-spacing ("SECTION B").
+- Numbered sections, "Fig." captions, fake technical metadata, depth gauges,
+  crosshair or dot grids.
+- Huge condensed headlines, pulsing status dots, gradients, glass, glow.
+- Card grids with shadows, tag pills, decorative icons.
+- Clever copy, "not X but Y" lines, and em dashes in every sentence.
+
+---
+
+## 2. Tokens
+
+All in `assets/css/site.css`. Light and dark follow the device
+(`prefers-color-scheme`); there is no toggle.
+
+| Token       | Light     | Dark      | Use |
+|-------------|-----------|-----------|-----|
+| `--bg`      | `#FFFFFF` | `#111111` | page |
+| `--surface` | `#F6F6F6` | `#1A1A1A` | project row on hover or when lit |
+| `--text`    | `#111111` | `#EDEDED` | text (18.9:1 / 16.1:1) |
+| `--muted`   | `#555555` | `#A3A3A3` | secondary text, section headings (7.5:1) |
+| `--rule`    | `#E5E5E5` | `#2A2A2A` | hairlines between rows |
+| `--field`   | `#858585` | `#757575` | button borders (≥3.5:1) |
+| `--accent`  | `#2747D6` | `#8FA6FF` | the signature cobalt (7.1:1 / 8.2:1), see below |
+| `--on-accent` | `#FFFFFF` | `#111111` | text and the J on an accent fill (7.1:1 / 8.2:1) |
+
+That is the whole palette. Don't add a colour; if something needs emphasis,
+use weight or position.
+
+### The signature: cobalt, and the J icon
+Cobalt is the site's one colour, and it is used **only** for:
+- links and the focus ring;
+- a project name and arrow on hover, and lit technologies in the stack;
+- text selection (`::selection`: accent background, `--on-accent` text);
+- the theme option you can switch to (Light / Dark).
+
+Never for backgrounds, headings, borders or buttons. Its rarity is what makes it
+read as a signature.
+
+The **J** is the site's icon: the "J" of Mona Sans, traced as an outline, with
+no box or colour behind it, so it looks like the name on the page.
+- `favicon.svg`: weight 640 and drawn large (28 of 32 units), because a
+  lighter J disappears at 16px. Transparent, `#111111`, and `#EDEDED` when
+  the browser is dark (a `prefers-color-scheme` query inside the SVG).
+- `apple-touch-icon.png` (180×180): weight 500 J in `#111111` on white.
+- `og.png` (1200×630): "Jbre" at weight 400 like the page, the intro line,
+  and jbre.dev in cobalt.
+- It is not shown on the page itself.
+
+If the J or the intro line changes, regenerate these together.
+
+### Type
+- **Mona Sans** (variable weight, self-hosted, SIL OFL) for everything.
+  - Body: 17px (`1.0625rem`), line height 1.6.
+  - Name (`h1`): `clamp(5.5rem, …, 13.5rem)`, weight 400 at rest, up to 900
+    near the pointer, tight letter-spacing. The only display size on the page.
+  - Intro line: up to 1.3125rem.
+  - Section headings (`h2`): 1rem / 500, muted.
+  - Project names: 1.25rem / 600.
+  - Contact email: up to 2.75rem / 500.
+- **System monospace** (`--mono`: `ui-monospace`, SF Mono, Cascadia Mono, …)
+  only for real code.
+- No uppercase, no letter-spacing tricks.
+
+### Layout and space
+- Content width `max-width: 64rem`, centred, `1.25rem` side padding.
+- Top bar (mark + unq0de, GitHub · Email), then the hero. From 60rem up,
+  Projects and Stack sit side by side (3 : 2), so lighting the stack from a
+  project is visible; below that, everything is one column.
+- Running text never gets wider than ~38rem.
+- Sections are `clamp(4rem, …, 7rem)` apart.
+- Links: underlined, 1px, offset 3px; 2px on hover. Project rows and the top
+  bar links are the exceptions (whole-row hover state instead).
+- No boxes, cards or shadows. Rows are separated by hairlines.
+
+### Motion
+- Reactive type: each letter eases toward its target weight every frame, and
+  the loop stops when everything has settled. The name sweeps once on load,
+  after the font has loaded; the email sweeps when it is copied.
+- Hover states: 0.2s colour, background, opacity and a 3px arrow shift; the
+  commit line opens over 0.25s.
+- Theme change: every colour fades (0.3s, via the temporary `.is-theming`
+  class on `<html>`).
+- Toast: fades and rises 0.5rem over 0.2s.
+- Under reduced motion: text is not split, nothing sweeps, the theme switches
+  instantly and transitions are instant.
+
+---
+
+## 3. Page structure
+
+`index.html`, top to bottom:
+
+1. **Hero:** `h1` "Jbre" (reactive), the intro line (keep it verbatim), a
+   "Now:" line, then a row: GitHub · Email · Shortcuts · Light / Dark.
+   Shortcuts and the theme choice are hidden without JS; Shortcuts only
+   shows on devices with a mouse. Every control on the page is text: no
+   switches, icons or floating buttons.
+2. **Projects** and **Stack** side by side:
+   - Projects: a list of rows (see §4).
+   - Stack: a `<dl>` with Backend, Mobile, Web, AI, Infra, taken from the public About-me README on GitHub (the source of
+     truth for the stack and the "Now" line). Each technology is a
+     `span[data-tech]`; a short muted `.stack__note` may follow.
+3. **Contact:** one sentence, the email large (reactive, click to copy), and a
+   note with a plain `mailto:` link.
+4. **Footer:** "© year Jbre · Source of this site".
+5. Outside the flow: the toast (`[data-toast]`, live region) and the
+   shortcuts `<dialog>`.
+
+`404.html` uses the same stylesheet: `h1` "Page not found", one sentence, a link home.
+
+---
+
+## 4. Patterns
+
+### Project row
+```html
+<li>
+  <a class="work__row" href="https://github.com/unq0de/…" data-work="python django …">
+    <span class="work__head"><span class="work__name">Name</span><svg class="work__arrow" …/></span>
+    <span class="work__desc">What it is, in one sentence.</span>
+    <span class="work__tech">Python · Django REST Framework · …</span>
+  </a>
+</li>
 ```
+- The whole row links to the repository.
+- `data-work` lists the `data-tech` keys of the stack items the project
+  really uses. A technology only gets the dotted "hover me" underline when
+  some project lists it.
 
-### Farben — Light
-```css
---bg:            #F1F3F1
---bg-alt:        #FFFFFF
---bg-raised:     #E7EAE7
---border:        #D7DBD7
---border-soft:   #E2E5E2
---text:          #14171A
---text-muted:    #545E5A
---accent:        #9A5F12
---accent-contrast: #FFFFFF
---accent-blue:   #2A5F91
---accent-rose:   #9C3D63
-```
+### Reactive type (`reactive.js`)
+- Any `[data-reactive]` element: its text is split into `.r` spans by JS,
+  so the HTML stays plain text (and a plain link for the email).
+- `data-rest` / `data-peak` set the weights (name 400 → 900, email
+  500 → 850); `data-sweep` runs one sweep after the font loads.
+- Reach is 1.1 × the font size. `touch-action: pan-y` on the name, so a
+  sideways drag plays with it and vertical swipes still scroll.
+- Use it on at most these two elements. More would make it a gimmick.
 
-**Regel:** Nie neue Rohfarben einführen. Jede neue Komponente nutzt ausschließlich
-diese Tokens. Wenn eine vierte Akzentfarbe nötig scheint — lieber eine der drei
-bestehenden in anderer Opazität/Kontext verwenden, als eine neue zu erfinden.
+### Live GitHub data (`github-live.js`)
+- Rows carry `data-repo`. The module calls the public GitHub API from the
+  visitor's browser: one request for the repos (stars), one per repo for the
+  latest commit. Cached in `localStorage` for 30 minutes (anonymous limit
+  is 60 requests an hour per visitor).
+- Shows `Updated <relative time> · N stars` and `Latest commit: <first line>`
+  (truncated at 90 characters, set with `textContent`). The commit line opens
+  on hover/focus, and is always open on touch screens.
+- Any failure leaves the rows as they are, and is remembered for 10 minutes
+  so a rate-limited visitor doesn't retry on every page load.
 
-### Typografie
-```css
---font-head: 'JetBrains Mono', ui-monospace, monospace;   /* Headings, Labels, UI-Chrome */
---font-body: 'IBM Plex Mono', ui-monospace, monospace;    /* Fließtext */
-```
-- Google Fonts, per `<link>` eingebunden, Weights 400–800 (Head) bzw. 400–600 (Body)
-- Basis-Schriftgröße Body: `15.5px`, Zeilenhöhe `1.65`
-- Überschriften: `font-weight: 700`, `letter-spacing: -0.01em`
-- Responsive Heading-Größen via `clamp()`, z. B. Hero-H1: `clamp(28px, 4.6vw, 44px)`
+### Theme (`theme.js`)
+- "Light / Dark" at the end of the links row: two buttons with
+  `aria-pressed` in a group labelled "Theme". The active theme is bold text,
+  the other is link-styled. (A toggle switch was tried and removed: it looked
+  like a widget from another site.)
+- Follows the device until the visitor switches; the choice is stored under
+  `theme` and applied before paint by the inline script in `<head>`.
+- Tokens: light on `:root`, dark under `prefers-color-scheme: dark` unless
+  `[data-theme="light"]`, and on `[data-theme="dark"]`. Keep both dark
+  blocks identical.
 
-### Sonstige Tokens
-```css
---radius: 6px;      /* einheitlicher Border-Radius, überall */
---maxw:   1080px;   /* max-width für .wrap-Container */
-```
+### Shortcuts (`shortcuts.js`)
+- G GitHub · E copy email · P projects · T theme · H the list (`?` also
+  works but is never shown: it rendered poorly in the key caps).
+- Never while typing or with Ctrl/Cmd/Alt. Can be switched off in the list
+  (WCAG 2.1.4), which is remembered.
 
-### Hintergrund-Textur
-Ein fixes, sehr dezentes Dot-Grid über der gesamten Seite:
-```css
-body::before {
-  background-image: radial-gradient(circle, rgba(127,133,143,0.10) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
-```
-Das bleibt in beiden Themes gleich (nur Rendering über dem jeweiligen `--bg`).
+### Toast (`toast.js`)
+- One line at the bottom centre, inverted colours, 2.4 s. It is the
+  `role="status"` region, so screen readers hear it too.
 
----
+### Stack links (`stack-links.js`)
+- Project hover or focus → its technologies turn cobalt.
+- Technology hover → matching projects get the lit background, others dim to
+  40% opacity.
+- The hint line is shown only on devices that can hover.
 
-## 3. Layout-Grundgerüst
-
-- Alles läuft über einen `.wrap`-Container: `max-width: var(--maxw)`, `padding: 0 24px`, zentriert
-- Sections: `.section` mit `padding: 84px 0` und `border-top: 1px solid var(--border-soft)` als Trenner zur vorherigen Section
-- Jede Section beginnt mit `<p class="eyebrow">// section-name</p>` gefolgt von `<h2>`
-- Mobile Breakpoint bei `680px` (Nav → Hamburger) und `640px` (generelles Layout, reduziertes Padding)
-- Ein Extra-Breakpoint bei `380px` für sehr kleine Screens (kleineres Terminal-Fenster etc.)
-
-**Section-Reihenfolge (fix):** Hero → Stack → Projects → About → Contact → Footer
+### Buttons
+`.button`: text colour, 1px `--field` border, 4px radius, background `--bg`.
+No filled or coloured buttons.
 
 ---
 
-## 4. Komponenten-Patterns
+## 5. Content rules
 
-### 4.1 Nav
-- Sticky, `backdrop-filter: blur(10px)`, halbtransparenter Hintergrund passend zum Theme
-- Logo: `~/Jbre`, wobei `Jbre` in `--accent` eingefärbt ist
-- Aktiver Nav-Link wird per IntersectionObserver auf die sichtbare Section gesetzt,
-  darunter läuft ein animierter `.nav-underline`-Strich mit
-- Unter der Nav: ein 2px `.progress-track` mit `.progress-fill`, der den Scroll-Fortschritt der Seite anzeigt
-- Mobile: Hamburger-Button, Vollbild-Dropdown-Panel, Body-Scroll wird bei offenem Menü gesperrt
-
-### 4.2 Hero — Terminal-Fenster
-- macOS-artiges Fenster: `.window` mit `.window-bar` (drei Dots: rot/gelb/grün) + Titel `me.sh`
-- Beim Laden: Tippanimation eines Befehls (`whoami --as-json`), dann zeilenweises
-  "Ausgeben" einer JSON-Antwort mit farbcodierten Keys/Strings/Arrays
-  (`--accent-blue` für Keys, `--accent` für Strings, `--accent-rose` für Array-Werte)
-- Cursor blinkt (`▌`), wird bei `prefers-reduced-motion: reduce` ausgeblendet
-- Radialer "Spotlight"-Hover-Effekt im Fenster folgt der Maus (nur bei `pointer: fine`)
-- Darunter: `.hero-thesis` mit H1 + Sub-Satz, faded erst nach Abschluss der Typing-Animation ein
-- Status-Pill mit pulsierendem grünen Dot ("Open to new projects")
-- Zwei CTAs: `.btn-primary` (Accent-gefüllt) + `.btn-ghost` (Outline)
-
-### 4.3 Tags
-- `.tag`: kleine Pills, `--bg-raised`-Hintergrund, `--border`-Rahmen, Monospace
-- Interaktive Tags (im Stack-Bereich) sind `<button>`-Elemente mit `data-tech="..."`
-- Statische Tags (in Projekt-Cards) sind `<span>`-Elemente mit demselben `data-tech`-Wert
-- Spezialvariante `.tag-learning`: gestrichelter Rahmen, `--accent-blue`-Text — für "aktuell am Lernen"
-
-### 4.4 Stack-Section ("Tree")
-- Grid aus `.tree-group`-Karten, 2 Spalten Desktop / 1 Spalte Mobile
-- Jede Gruppe: Ordner-Titel im Stil `mobile/`, `frontend/` etc. (Slash separat in `--text-muted`)
-- Darunter Tags, darunter ein `.tree-note` als Code-Kommentar (`// native feel, cross-platform speed`)
-- Letzte Gruppe ("currently exploring") spannt beide Spalten (`.span-2`)
-- Klick auf einen Tag scrollt zu passenden Projekten und hebt sie kurz hervor (siehe 5.3)
-
-### 4.5 Projects ("Commits")
-- Jedes Projekt ist eine `.commit-card`:
-  - `.commit-meta`: Hash (`#a3f9c1d`, `--accent-rose`) + Jahr
-  - `<h3>`: `Projektname — kurze Kategorie` (z. B. "— cross-platform app")
-  - Kurzbeschreibung (2–3 Sätze max.)
-  - Ausklappbare `.commit-more` mit mehr Detail (Rolle, technische Herausforderung),
-    über `+ details` / `– hide`-Button, `max-height`-Transition
-  - Tags (gleiches `.tag`-System wie Stack)
-  - Links: `Code →`, `Live →` bzw. `Docs →`
-- Hover: Karte hebt sich leicht (`translateY(-2px)`), Rahmen wird `--accent-blue`
-- `.highlight`-Klasse für den kurzen Pulse-Effekt beim Tag-Klick aus der Stack-Section
-
-**Hash-Format:** 7-stelliger Hex-String, wirkt wie ein echter Git-Short-Hash.
-Für neue Projekte einfach einen neuen zufälligen 7-Zeichen-Hex-Wert nehmen — muss
-nicht real sein, aber im Format bleiben (`[a-f0-9]{7}`).
-
-### 4.6 About ("README.md")
-- `.readme`-Block sieht aus wie eine geöffnete Datei im Editor:
-  - `.readme-tab`: Dateiname-Reiter (`about.md`)
-  - `.readme-body`: Markdown-artig gerendert — `## Überschrift`-Zeilen als `.md-heading`
-    (in `--accent-blue`), Absätze in `--text-muted`, `<strong>` in `--text`
-  - Listen (`.md-list`) mit Gedankenstrich (`–`) statt Standard-Bullets, in `--accent` eingefärbt
-  - `.file-meta`-Footer: "Last edited [Monat Jahr] · ~1 min read" (wird per JS live gesetzt)
-- Feste Struktur der Inhalte: `## who I am` → `## how I work` → `## currently` → `## off the clock`
-  (letzterer Abschnitt: ein einzelner, leicht selbstironischer Satz)
-
-### 4.7 Contact
-- `.contact-code`: Terminal-Zeile im Stil `$ mailto contact@jbre.dev` mit Copy-Button
-- Copy-Button hat drei Zustände: default / hover / `.copied` (kurzzeitig grün-ish via `--accent`)
-- Zwei CTAs analog zum Hero: `Send an email` (primary) + `GitHub →` (ghost)
-
-### 4.8 Footer
-- Minimal: Copyright links, rotierender Status-Text rechts
-  (`Open to new projects`, `Currently shipping a Flutter app`, `Runs on coffee and curiosity`, `Always up for talking APIs`)
-- Rotation alle 4,2s mit Fade, deaktiviert bei `prefers-reduced-motion`
+- The site is in **English**. Plain sentences; few em dashes.
+- **Keep it short.** Visitors skim: one sentence per project, no paragraphs.
+  Let the interactions carry the personality, not the copy.
+- **Only verifiable, public facts.** No invented years, clients, testimonials,
+  metrics, awards or statistics. No personal details or photo (by choice).
+- **Public projects only.** Descriptions say only what the repo shows.
+- No placeholders, no emoji.
 
 ---
 
-## 5. Interaktions- & Motion-Regeln
+## 6. Technical setup
 
-1. **Scroll-Reveal:** Fast alle Sections/Elemente tragen `.reveal`, werden per
-   `IntersectionObserver` beim Eintritt in den Viewport auf `.in-view` gesetzt
-   (Fade + `translateY(18px) → 0`, `0.55s ease`). Threshold: `0.15`.
-2. **Reduced Motion:** Jede Animation hat einen `prefers-reduced-motion: reduce`-Fallback.
-   Globale Regel setzt Animationsdauern auf ~0. Zusätzlich werden Typing-Effekt,
-   Footer-Rotation und Spotlight-Hover bei reduzierter Bewegung komplett deaktiviert
-   bzw. sofort im Endzustand gerendert. **Das ist Pflicht bei jeder neuen Animation.**
-3. **Theme-Toggle:** Speichert Wahl in `localStorage` (`jbre-theme`), respektiert sonst
-   `prefers-color-scheme`. Icon-Wechsel Mond/Sonne.
-4. **Stack ↔ Projects Verlinkung:** Klick auf einen Stack-Tag sucht Projekt-Cards mit
-   gleichem `data-tech`, hebt sie kurz hervor und scrollt hin. Gibt es keinen Treffer,
-   scrollt es einfach zur Projects-Section. Dieses Pattern sollte bei neuen Tags/Projekten
-   automatisch weiterfunktionieren, solange `data-tech`-Werte exakt übereinstimmen
-   (lowercase, wie in bestehenden Beispielen: `"react native"`, `"fastapi"` etc.)
-5. **Aktive Nav-Section:** IntersectionObserver mit `rootMargin: '-45% 0px -50% 0px'`
-   bestimmt, welche Section "aktiv" ist — nicht Scroll-Position der Seite.
+- Static HTML/CSS/JS, no framework, no build step. GitHub Pages publishes `main`
+  ("Deploy from a branch"); `CNAME` (`jbre.dev`) stays in the root.
+- CSS: `site.css` only, in cascade layers (`reset, base, components`).
+- JS: ES modules with JSDoc types, checked by `tsc` (strict). `main.js` imports
+  `reactive`, `theme`, `stack-links`, `github-live`, `clipboard`, `shortcuts`,
+  `toast`, `meta`. The one inline script is the theme bootstrap in `<head>`.
+- `npm run check` = type-check + `scripts/verify.mjs`. Also runs in CI.
+- Accessibility: skip link to the projects, one `h1`, labelled sections,
+  visible focus ring, a live region for the toast, a modal `<dialog>` for
+  the shortcuts. Keyboard focus on a
+  project lights the stack just like hover.
 
 ---
 
-## 6. Content- & Ton-Regeln
+## 7. Checklists
 
-- **Sprache der Seite: Englisch.** (Unabhängig davon, dass wir hier Deutsch sprechen.)
-- Kurze, direkte Sätze. Keine Buzzword-Kaskaden ("synergistic", "cutting-edge", "passionate about").
-- Selbstironie in Maßen ist ok (`off the clock`-Abschnitt), aber sparsam — die Seite
-  soll kompetent wirken, nicht wie ein Comedy-Bit.
-- Projektbeschreibungen: **2–3 Sätze Kurzversion + optionale ausklappbare Detail-Version.**
-  Kurzversion beantwortet: Was macht es, für wen, welche Rolle hattest du.
-  Detailversion: ein konkretes technisches Detail oder eine Herausforderung — kein Recap.
-- Stack-Kommentare (`.tree-note`) sind kurze, leicht pointierte Ein-Zeiler
-  ("APIs that scale without drama"), kein vollständiger Satz mit Punkt.
-- Keine Emojis im Seiteninhalt (im Gegensatz zu GitHub-Bio/README, wo das ok ist).
+**Adding a project**
+- [ ] Public repo; description only from what the repo shows
+- [ ] A `.work__row` with one sentence and a tech line
+- [ ] `data-work` matches the stack keys it really uses; add missing technologies to the stack
+- [ ] Works without JS; checked in light and dark, 320px to desktop
 
----
-
-## 7. Technischer Aufbau
-
-- **Eine einzige statische HTML-Datei** — Inline `<style>` im `<head>`, Inline `<script>`
-  am Seitenende. Kein Build-Step, kein Framework, kein Bundler.
-- Vanilla JS, keine externen JS-Libraries.
-- Fonts über Google Fonts CDN (`JetBrains Mono`, `IBM Plex Mono`).
-- Keine externen CSS-Frameworks (kein Tailwind trotz Erwähnung im Stack-Bereich —
-  das bezieht sich auf Skills/Projekte, nicht auf jbre.dev selbst).
-- Barrierefreiheit: `:focus-visible`-Outlines, `aria-expanded`/`aria-controls` an
-  interaktiven Elementen, `prefers-reduced-motion` überall berücksichtigt.
-
-**Wichtig für zukünftige Änderungen:** Neue Features sollten sich in dieses
-Single-File-Setup einfügen — kein Wechsel zu einem Framework oder Split in
-mehrere Dateien, außer der Nutzer sagt das explizit.
-
----
-
-## 8. Checkliste für neue Inhalte
-
-**Neues Projekt hinzufügen:**
-- [ ] Neuer 7-stelliger Hex-Hash + Jahr
-- [ ] Titel im Format "Name — Kurzkategorie"
-- [ ] 2–3 Sätze Kurzbeschreibung
-- [ ] Optionale Detail-Zeile für `.commit-more`
-- [ ] Tags mit `data-tech` in lowercase, passend zu bestehenden Stack-Tags wo möglich
-- [ ] Passende Links (`Code →`, `Live →` oder `Docs →`)
-
-**Stack-Eintrag ändern/hinzufügen:**
-- [ ] Passt in eine der bestehenden Gruppen (mobile / frontend / backend+apis / tooling)
-      oder rechtfertigt eine neue `.tree-group`
-- [ ] `data-tech`-Wert konsistent mit evtl. verwandten Projekt-Tags
-- [ ] Ein-Zeiler-Kommentar im `// ...`-Stil ergänzt
-
-**Neue Section:**
-- [ ] Eyebrow im `// name`-Format + `<h2>`
-- [ ] Passt visuell/konzeptionell zur Terminal/Code-Metapher
-- [ ] Trägt `.reveal` für Scroll-Animation
-- [ ] Nutzt ausschließlich bestehende Design-Tokens
+**Changing anything**
+- [ ] No new colours, fonts or decoration (see §1); cobalt only where §2 allows it
+- [ ] Copy reads like a person wrote it
+- [ ] `npm run check` passes

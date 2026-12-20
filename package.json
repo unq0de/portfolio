@@ -1,0 +1,19 @@
+{
+  "name": "jbre-dev",
+  "description": "Portfolio of Jbre (unq0de), served at https://jbre.dev",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "verify": "node scripts/verify.mjs",
+    "check": "npm run typecheck && npm run verify"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}
