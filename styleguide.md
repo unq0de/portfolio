@@ -175,6 +175,10 @@ If the J or the intro line changes, regenerate these together.
   so the HTML stays plain text (and a plain link for the email).
 - `data-rest` / `data-peak` set the weights (name 400 → 900, email
   500 → 850); `data-sweep` runs one sweep after the font loads.
+- The split waits for Mona Sans. Kerning is off in the `.r` spans and kept as
+  a fixed `em` margin instead, because browsers switch it on and off as
+  neighbouring weights change, which makes letters jump.
+- Easing is time-based, so it looks the same at any refresh rate.
 - Reach is 1.1 × the font size. `touch-action: pan-y` on the name, so a
   sideways drag plays with it and vertical swipes still scroll.
 - Use it on at most these two elements. More would make it a gimmick.
