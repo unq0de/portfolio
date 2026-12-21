@@ -173,7 +173,7 @@
     touch-action: pan-y;
   }
   /* Letters split by reactive.js; their weight follows the pointer. */
-  [data-reactive] .r { font-weight: var(--w); }
+  [data-reactive] .r { font-weight: var(--w); font-kerning: none; }
   .hero__line {
     max-width: 38rem;
     margin-top: 1.75rem;

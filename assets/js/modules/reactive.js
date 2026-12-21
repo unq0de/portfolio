@@ -14,8 +14,10 @@ import { prefersReducedMotion } from './motion.js';
 
 /** How far the influence reaches, as a multiple of the font size. */
 const REACH = 1.1;
-/** Fraction of the remaining distance each letter moves per frame. */
-const EASE = 0.16;
+/** Time constant of the easing in ms; the same speed at any refresh rate. */
+const EASE_MS = 95;
+/** Longest step per frame, so a hitch or a hidden tab pauses the motion instead of skipping it. */
+const MAX_STEP_MS = 34;
 const SWEEP_MS = 1400;
 
 /**
@@ -25,7 +27,7 @@ const SWEEP_MS = 1400;
  * @property {number[]} weight
  * @property {number} rest
  * @property {number} peak
- * @property {number} sweepStart
+ * @property {number} sweep  Elapsed ms of the running sweep, or -1.
  */
 
 /** @type {Item[]} */
@@ -33,20 +35,33 @@ const items = [];
 /** @type {{ x: number, y: number } | null} */
 let pointer = null;
 let frame = 0;
+/** Timestamp of the previous frame, or 0 when the loop was idle. */
+let last = 0;
 
 /** @param {number} t */
 const smooth = (t) => t * t * (3 - 2 * t);
 
 export function initReactive() {
   if (prefersReducedMotion()) return;
-  for (const el of document.querySelectorAll('[data-reactive]')) {
-    if (!(el instanceof HTMLElement)) continue;
+  const elements = [...document.querySelectorAll('[data-reactive]')].filter((el) => el instanceof HTMLElement);
+  if (!elements.length) return;
+
+  // Wait for the real font: the split measures its kerning, and the sweep
+  // shouldn't run on the fallback. If it fails to load, carry on without it.
+  document.fonts.load('400 1em "Mona Sans"').catch(() => []).then(() => start(elements));
+}
+
+/** @param {HTMLElement[]} elements */
+function start(elements) {
+  for (const el of elements) {
     const rest = Number(el.dataset.rest ?? 400);
-    const letters = split(el);
-    letters.forEach((letter) => letter.style.setProperty('--w', String(rest)));
-    items.push({ el, letters, weight: letters.map(() => rest), rest, peak: Number(el.dataset.peak ?? 900), sweepStart: 0 });
+    const letters = split(el, rest);
+    items.push({
+      el, letters, weight: letters.map(() => rest), rest,
+      peak: Number(el.dataset.peak ?? 900),
+      sweep: el.hasAttribute('data-sweep') ? 0 : -1,
+    });
   }
-  if (!items.length) return;
 
   window.addEventListener('pointermove', follow, { passive: true });
   window.addEventListener('pointerdown', follow, { passive: true });
@@ -54,12 +69,7 @@ export function initReactive() {
   window.addEventListener('pointercancel', release, { passive: true });
   document.documentElement.addEventListener('pointerleave', release);
   window.addEventListener('scroll', wake, { passive: true });
-
-  // Wait for the real font, so the sweep doesn't run on the fallback.
-  document.fonts.ready.then(() => {
-    for (const item of items) if (item.el.hasAttribute('data-sweep')) item.sweepStart = performance.now();
-    wake();
-  });
+  wake();
 }
 
 /**
@@ -69,67 +79,113 @@ export function initReactive() {
 export function sweep(el) {
   const item = items.find((candidate) => candidate.el === el);
   if (!item) return;
-  item.sweepStart = performance.now();
+  item.sweep = 0;
   wake();
 }
 
 /**
  * Replaces an element's text with one span per character.
+ *
+ * Browsers only kern across spans while their weights are equal, so letters
+ * would jump whenever neighbours meet or part. Kerning is therefore off in the
+ * split text (site.css) and its resting value is kept as a fixed margin.
  * @param {HTMLElement} el
+ * @param {number} rest
  * @returns {HTMLElement[]}
  */
-function split(el) {
+function split(el, rest) {
   const text = el.textContent ?? '';
+  const size = parseFloat(getComputedStyle(el).fontSize);
+  el.textContent = text;
+  const node = el.firstChild;
+  const range = document.createRange();
+  let offset = 0;
+  const kerned = [...text].map((character) => {
+    if (node) {
+      range.setStart(node, offset);
+      range.setEnd(node, offset += character.length);
+    }
+    return range.getBoundingClientRect();
+  });
+
   el.textContent = '';
-  return [...text].map((character) => {
+  const letters = [...text].map((character) => {
     const span = document.createElement('span');
     span.className = 'r';
     span.textContent = character;
+    span.style.setProperty('--w', String(rest));
     el.append(span);
     return span;
   });
+
+  const plain = letters.map((letter) => letter.getBoundingClientRect());
+  letters.forEach((letter, i) => {
+    // Nothing to compare for the first letter, or across a line break.
+    if (!i || kerned[i].left <= kerned[i - 1].left || plain[i].left <= plain[i - 1].left) return;
+    const kern = (kerned[i].left - kerned[i - 1].left) - (plain[i].left - plain[i - 1].left);
+    letter.style.marginLeft = `${(kern / size).toFixed(4)}em`;
+  });
+  return letters;
 }
 
 /**
- * Where the influence on an item comes from: the real pointer or a sweep.
+ * Where a running sweep is now: it crosses the letters themselves, not the
+ * element's box, which can be much wider than the word.
  * @param {Item} item
+ * @param {DOMRect[]} rects
+ * @param {number} reach
  */
-function source(item) {
-  if (item.sweepStart) {
-    const progress = (performance.now() - item.sweepStart) / SWEEP_MS;
-    if (progress >= 1) item.sweepStart = 0;
-    else {
-      const box = item.el.getBoundingClientRect();
-      const reach = box.height;
-      return { x: box.left - reach + (box.width + 2 * reach) * smooth(progress), y: box.top + box.height / 2 };
-    }
-  }
-  return pointer;
+function sweepPoint(item, rects, reach) {
+  if (item.sweep < 0 || !rects.length) return null;
+  const left = Math.min(...rects.map((r) => r.left)) - reach;
+  const right = Math.max(...rects.map((r) => r.right)) + reach;
+  const top = Math.min(...rects.map((r) => r.top));
+  const bottom = Math.max(...rects.map((r) => r.bottom));
+  return { x: left + (right - left) * smooth(item.sweep / SWEEP_MS), y: (top + bottom) / 2 };
 }
 
-function tick() {
+/** @param {number} now */
+function tick(now) {
+  const step = last ? Math.min(now - last, MAX_STEP_MS) : 0;
+  const ease = 1 - Math.exp(-step / EASE_MS);
+  last = now;
+
+  // Read every position first and write afterwards: one layout per frame.
+  const measured = items.map((item) => ({
+    reach: parseFloat(getComputedStyle(item.el).fontSize) * REACH,
+    rects: item.letters.map((letter) => letter.getBoundingClientRect()),
+  }));
+
   let moving = false;
-  for (const item of items) {
-    const from = source(item);
-    if (item.sweepStart) moving = true;
-    const reach = parseFloat(getComputedStyle(item.el).fontSize) * REACH;
-    const box = item.el.getBoundingClientRect();
-    // Skip the per-letter work when the pointer is nowhere near.
-    const near = from && from.x > box.left - reach && from.x < box.right + reach && from.y > box.top - reach && from.y < box.bottom + reach;
+  items.forEach((item, n) => {
+    const { reach, rects } = measured[n];
+    if (item.sweep >= 0) {
+      item.sweep += step;
+      if (item.sweep >= SWEEP_MS) item.sweep = -1;
+      else moving = true;
+    }
+    // The pointer keeps working during a sweep; the stronger one wins.
+    const sources = [sweepPoint(item, rects, reach), pointer];
     item.letters.forEach((letter, i) => {
-      let target = item.rest;
-      if (near && from) {
-        const r = letter.getBoundingClientRect();
+      const r = rects[i];
+      let influence = 0;
+      for (const from of sources) {
+        if (!from) continue;
         const distance = Math.hypot(from.x - (r.left + r.width / 2), from.y - (r.top + r.height / 2));
-        target = item.rest + (item.peak - item.rest) * smooth(Math.max(0, 1 - distance / reach));
+        influence = Math.max(influence, smooth(Math.max(0, 1 - distance / reach)));
       }
-      const next = item.weight[i] + (target - item.weight[i]) * EASE;
+      const target = item.rest + (item.peak - item.rest) * influence;
+      const before = item.weight[i];
+      if (before === target) return;
+      const next = before + (target - before) * ease;
       item.weight[i] = Math.abs(target - next) < 0.5 ? target : next;
       if (item.weight[i] !== target) moving = true;
       letter.style.setProperty('--w', item.weight[i].toFixed(1));
     });
-  }
+  });
+
   frame = moving ? requestAnimationFrame(tick) : 0;
+  if (!frame) last = 0;
 }
 
 function wake() {
