@@ -29,7 +29,7 @@ sessions: the idea, the tokens, the patterns and the rules.
     project that uses it.
   - Project rows respond as one link: background, cobalt name, the arrow moves.
   - **Live GitHub data** on each project: last update, stars, and the latest
-    commit message, which opens on hover.
+    commit message, which fades in on hover.
   - **The email** reacts like the name, and clicking it copies it with a sweep.
   - **Keyboard shortcuts** (G, E, P, T, H) and a **Light / Dark** choice.
 - Everything shown is real and public.
@@ -120,9 +120,10 @@ If the J or the intro line changes, regenerate these together.
   the loop stops when everything has settled. The name sweeps once on load,
   after the font has loaded; the email sweeps when it is copied.
 - Hover states: 0.2s colour, background, opacity and a 3px arrow shift; the
-  commit line opens over 0.25s.
-- Theme change: every colour fades (0.3s, via the temporary `.is-theming`
-  class on `<html>`).
+  commit line fades in over 0.2s. Hovering never changes the layout.
+- Theme change: the colour tokens fade (0.3s, via the temporary `.is-theming`
+  class on `<html>`). They are registered with `@property`; animating them once
+  on the root is far cheaper than a transition on every element.
 - Toast: fades and rises 0.5rem over 0.2s.
 - Under reduced motion: text is not split, nothing sweeps, the theme switches
   instantly and transitions are instant.
@@ -189,8 +190,9 @@ If the J or the intro line changes, regenerate these together.
   latest commit. Cached in `localStorage` for 30 minutes (anonymous limit
   is 60 requests an hour per visitor).
 - Shows `Updated <relative time> · N stars` and `Latest commit: <first line>`
-  (truncated at 90 characters, set with `textContent`). The commit line opens
-  on hover/focus, and is always open on touch screens.
+  (truncated at 90 characters, set with `textContent`). The commit line
+  fades in beside the stats on hover/focus, cut to one line; on touch and
+  narrow screens it is always shown in full below them.
 - Any failure leaves the rows as they are, and is remembered for 10 minutes
   so a rate-limited visitor doesn't retry on every page load.
 
@@ -200,7 +202,8 @@ If the J or the intro line changes, regenerate these together.
   the other is link-styled. (A toggle switch was tried and removed: it looked
   like a widget from another site.)
 - Follows the device until the visitor switches; the choice is stored under
-  `theme` and applied before paint by the inline script in `<head>`.
+  `theme` and applied before paint by the inline script in `<head>` of
+  both pages. Other open tabs follow it.
 - Tokens: light on `:root`, dark under `prefers-color-scheme: dark` unless
   `[data-theme="light"]`, and on `[data-theme="dark"]`. Keep both dark
   blocks identical.

@@ -5,3 +5,6 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /** @returns {boolean} */
 export const prefersReducedMotion = () => reducedMotion.matches;
+
+/** @param {() => void} listener Called whenever the preference changes. */
+export const onMotionChange = (listener) => reducedMotion.addEventListener('change', listener);
