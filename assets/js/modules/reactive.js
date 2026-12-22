@@ -10,7 +10,7 @@
  *
  * Without JavaScript, or with reduced motion, the text stays as it is.
  */
-import { prefersReducedMotion } from './motion.js';
+import { onMotionChange, prefersReducedMotion } from './motion.js';
 
 /** How far the influence reaches, as a multiple of the font size. */
 const REACH = 1.1;
@@ -42,17 +42,38 @@ let last = 0;
 const smooth = (t) => t * t * (3 - 2 * t);
 
 export function initReactive() {
-  if (prefersReducedMotion()) return;
   const elements = [...document.querySelectorAll('[data-reactive]')].filter((el) => el instanceof HTMLElement);
   if (!elements.length) return;
 
   // Wait for the real font: the split measures its kerning, and the sweep
   // shouldn't run on the fallback. If it fails to load, carry on without it.
-  document.fonts.load('400 1em "Mona Sans"').catch(() => []).then(() => start(elements));
+  const begin = () => {
+    void document.fonts.load('400 1em "Mona Sans"').catch(() => []).then(() => start(elements));
+  };
+  onMotionChange(() => {
+    if (prefersReducedMotion()) settle();
+    else begin();
+  });
+  if (!prefersReducedMotion()) begin();
+}
+
+/** Stops all motion and puts every letter back at its resting weight. */
+function settle() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  last = 0;
+  pointer = null;
+  for (const item of items) {
+    item.sweep = -1;
+    item.weight.fill(item.rest);
+    for (const letter of item.letters) letter.style.setProperty('--w', String(item.rest));
+  }
 }
 
 /** @param {HTMLElement[]} elements */
 function start(elements) {
+  // Already running, or motion was turned off while the font loaded.
+  if (items.length || prefersReducedMotion()) return;
   for (const el of elements) {
     const rest = Number(el.dataset.rest ?? 400);
     const letters = split(el, rest);
@@ -78,7 +99,7 @@ function start(elements) {
  */
 export function sweep(el) {
   const item = items.find((candidate) => candidate.el === el);
-  if (!item) return;
+  if (!item || prefersReducedMotion()) return;
   item.sweep = 0;
   wake();
 }
@@ -189,7 +210,7 @@ function tick(now) {
 }
 
 function wake() {
-  if (!frame) frame = requestAnimationFrame(tick);
+  if (!frame && !prefersReducedMotion()) frame = requestAnimationFrame(tick);
 }
 
 /** @param {PointerEvent} event */

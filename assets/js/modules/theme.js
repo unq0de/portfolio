@@ -4,13 +4,14 @@
  * theme; the choice is stored and applied before first paint by the inline
  * script in <head>. The control is plain text in the links row, "Light / Dark":
  * two buttons with aria-pressed, the active one shown as bold text and the
- * other as a link. While switching, every colour fades over 0.3s, unless
- * reduced motion is on.
+ * other as a link. A choice also reaches other open tabs. While switching, the
+ * colour tokens fade over 0.3s (site.css), unless reduced motion is on.
  */
 import { prefersReducedMotion } from './motion.js';
 
 const KEY = 'theme';
-const FADE_MS = 300;
+/** Slightly longer than the 0.3s fade in site.css, so it is never cut short. */
+const FADE_MS = 350;
 const BG = { light: '#ffffff', dark: '#111111' };
 const root = document.documentElement;
 const system = window.matchMedia('(prefers-color-scheme: dark)');
@@ -29,7 +30,8 @@ function sync() {
   const theme = current();
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.themeSet === theme));
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-    if (root.dataset.theme) meta.setAttribute('content', BG[theme]);
+    const device = meta.getAttribute('media')?.includes('dark') ? 'dark' : 'light';
+    meta.setAttribute('content', BG[root.dataset.theme ? theme : device]);
   }
 }
 
@@ -43,6 +45,26 @@ export function initTheme() {
     });
   }
   system.addEventListener('change', sync);
+  // Another tab changed the theme, or this page comes back from the
+  // back/forward cache, where it couldn't hear about a change.
+  window.addEventListener('storage', (event) => {
+    if (event.key === KEY || event.key === null) restore();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) restore();
+  });
+  sync();
+}
+
+/** Applies the stored choice, or goes back to following the device. */
+function restore() {
+  try {
+    const stored = localStorage.getItem(KEY);
+    if (stored === 'light' || stored === 'dark') root.dataset.theme = stored;
+    else delete root.dataset.theme;
+  } catch {
+    // Storage blocked: keep what is on screen.
+  }
   sync();
 }
 

@@ -29,6 +29,7 @@ export async function initGithubLive() {
   try {
     data = await load(rows.map((row) => row.dataset.repo ?? ''));
   } catch {
+    // Only a real request gets here, so reloading never extends the wait.
     writeCache(null);
     return;
   }
@@ -44,7 +45,7 @@ export async function initGithubLive() {
  */
 async function load(names) {
   const cached = readCache();
-  if (cached === 'failed') throw new Error('GitHub failed recently');
+  if (cached === 'failed') return {};
   if (cached && names.every((name) => name in cached)) return cached;
 
   /** @type {{ name: string, stargazers_count: number }[]} */

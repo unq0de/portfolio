@@ -32,6 +32,16 @@
   line-gap-override: 0%;
 }
 
+/* Colour tokens are registered as colours so a theme change can fade them. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #f6f6f6; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #111111; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #555555; }
+@property --rule { syntax: "<color>"; inherits: true; initial-value: #e5e5e5; }
+@property --field { syntax: "<color>"; inherits: true; initial-value: #858585; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #2747d6; }
+@property --on-accent { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
   * { margin: 0; }
@@ -217,10 +227,11 @@
   .theme__option:hover { text-decoration-thickness: 2px; }
   .theme__option[aria-pressed="true"] { color: var(--text); font-weight: 600; text-decoration: none; cursor: default; }
 
-  /* While the theme switches, every colour fades instead of snapping. */
-  .is-theming, .is-theming *, .is-theming *::before {
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s, text-decoration-color 0.3s, transform 0.2s, opacity 0.2s !important;
-  }
+  /* While the theme switches, the colour tokens fade on the root and every
+     element follows. Element transitions are off meanwhile: they would chase
+     the moving colours and lag behind. */
+  .is-theming { transition: --bg 0.3s, --surface 0.3s, --text 0.3s, --muted 0.3s, --rule 0.3s, --field 0.3s, --accent 0.3s, --on-accent 0.3s !important; }
+  .is-theming *, .is-theming *::before { transition: none !important; }
 
   .key {
     display: inline-block;
@@ -266,20 +277,27 @@
   .work__row:hover .work__arrow, .work__row:focus-visible .work__arrow { color: var(--accent); transform: translate(3px, -3px); }
   .work__row.is-dim { opacity: 0.4; }
 
-  /* Live GitHub data (github-live.js). The latest commit opens on hover. */
-  .work__live { display: block; margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; }
-  .work__commit { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s; }
-  .work__commit > span { overflow: hidden; }
-  .work__commit-text {
-    display: block;
-    padding-top: 0.35rem;
-    color: var(--muted);
+  /* Live GitHub data (github-live.js). The latest commit fades in on hover
+     beside the stats, in space that is already there, so nothing moves. */
+  .work__meta { display: flex; align-items: baseline; gap: 1rem; color: var(--muted); font-size: 0.875rem; }
+  .work__live { flex: none; margin-top: 0.5rem; }
+  .work__commit {
+    min-width: 0;
+    margin-top: 0.5rem;
+    overflow: hidden;
     font-family: var(--mono);
     font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
   }
-  .work__row:hover .work__commit, .work__row:focus-visible .work__commit { grid-template-rows: 1fr; }
-  @media (hover: none) {
-    .work__commit { grid-template-rows: 1fr; }
+  .work__row:hover .work__commit, .work__row:focus-visible .work__commit { opacity: 1; }
+  /* Touch, or too narrow for one line: always shown, below the stats. */
+  @media (hover: none), (max-width: 36rem) {
+    .work__meta { display: block; }
+    .work__live, .work__commit { display: block; }
+    .work__commit { margin-top: 0.35rem; white-space: normal; opacity: 1; }
   }
 
   /* Stack: technologies a project uses get a dotted underline (stack-links.js). */
