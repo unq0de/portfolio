@@ -31,10 +31,12 @@
   <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
 
+  <!-- A changed module needs a new ?v= here, or browsers may run a cached copy that doesn't fit this page. -->
+  <script type="importmap">{"imports":{"/assets/js/modules/theme.js":"/assets/js/modules/theme.js?v=2"}}</script>
   <script type="module" src="/assets/js/main.js"></script>
   <link rel="modulepreload" href="/assets/js/modules/motion.js">
   <link rel="modulepreload" href="/assets/js/modules/reactive.js">
-  <link rel="modulepreload" href="/assets/js/modules/theme.js">
+  <link rel="modulepreload" href="/assets/js/modules/theme.js?v=2">
   <link rel="modulepreload" href="/assets/js/modules/stack-links.js">
   <link rel="modulepreload" href="/assets/js/modules/github-live.js">
   <link rel="modulepreload" href="/assets/js/modules/clipboard.js">

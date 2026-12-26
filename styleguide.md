@@ -252,7 +252,11 @@ No filled or coloured buttons.
 - CSS: `site.css` only, in cascade layers (`reset, base, components`).
 - JS: ES modules with JSDoc types, checked by `tsc` (strict). `main.js` imports
   `reactive`, `theme`, `stack-links`, `github-live`, `clipboard`, `shortcuts`,
-  `toast`, `meta`. The one inline script is the theme bootstrap in `<head>`.
+  `toast`, `meta`. The inline scripts in `<head>` are the theme bootstrap and an
+  import map.
+- Caching: GitHub Pages lets browsers keep files for 10 minutes, so a new page
+  can meet an old module. When a module changes together with `index.html`,
+  raise its `?v=` in the import map and its `modulepreload` link.
 - `npm run check` = type-check + `scripts/verify.mjs`. Also runs in CI.
 - Accessibility: skip link to the projects, one `h1`, labelled sections,
   visible focus ring, a live region for the toast, a modal `<dialog>` for
