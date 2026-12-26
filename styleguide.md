@@ -31,7 +31,7 @@ sessions: the idea, the tokens, the patterns and the rules.
   - **Live GitHub data** on each project: last update, stars, and the latest
     commit message, which fades in on hover.
   - **The email** reacts like the name, and clicking it copies it with a sweep.
-  - **Keyboard shortcuts** (G, E, P, T, H) and a **Light / Dark** choice.
+  - **Keyboard shortcuts** (G, E, P, T, H) and an **Auto / Light / Dark** choice.
 - Everything shown is real and public.
 - **No header, no logo lockup.** A mark next to a handle in a top bar read as
   generic template design and was removed. The name is the header.
@@ -53,7 +53,7 @@ say or do something, leave it out.
 ## 2. Tokens
 
 All in `assets/css/site.css`. Light and dark follow the device
-(`prefers-color-scheme`); there is no toggle.
+(`prefers-color-scheme`) unless the visitor picks one (see `theme.js` below).
 
 | Token       | Light     | Dark      | Use |
 |-------------|-----------|-----------|-----|
@@ -74,7 +74,7 @@ Cobalt is the site's one colour, and it is used **only** for:
 - links and the focus ring;
 - a project name and arrow on hover, and lit technologies in the stack;
 - text selection (`::selection`: accent background, `--on-accent` text);
-- the theme option you can switch to (Light / Dark).
+- the theme options you can switch to (Auto / Light / Dark).
 
 Never for backgrounds, headings, borders or buttons. Its rarity is what makes it
 read as a signature.
@@ -135,7 +135,7 @@ If the J or the intro line changes, regenerate these together.
 `index.html`, top to bottom:
 
 1. **Hero:** `h1` "Jbre" (reactive), the intro line (keep it verbatim), a
-   "Now:" line, then a row: GitHub · Email · Shortcuts · Light / Dark.
+   "Now:" line, then a row: GitHub · Email · Shortcuts · Auto / Light / Dark.
    Shortcuts and the theme choice are hidden without JS; Shortcuts only
    shows on devices with a mouse. Every control on the page is text: no
    switches, icons or floating buttons.
@@ -197,13 +197,16 @@ If the J or the intro line changes, regenerate these together.
   so a rate-limited visitor doesn't retry on every page load.
 
 ### Theme (`theme.js`)
-- "Light / Dark" at the end of the links row: two buttons with
-  `aria-pressed` in a group labelled "Theme". The active theme is bold text,
-  the other is link-styled. (A toggle switch was tried and removed: it looked
+- "Auto / Light / Dark" at the end of the links row: three buttons with
+  `aria-pressed` in a group labelled "Theme". The active choice is bold text,
+  the others are link-styled. (A toggle switch was tried and removed: it looked
   like a widget from another site.)
-- Follows the device until the visitor switches; the choice is stored under
-  `theme` and applied before paint by the inline script in `<head>` of
-  both pages. Other open tabs follow it.
+- Auto is the default and follows the device live, in CSS alone. Light or Dark
+  overrides it; the choice is stored under `jbre:theme` and applied before
+  paint by the inline script in `<head>` of both pages. Auto removes it again.
+  Other open tabs follow it.
+- T switches between light and dark; switching back to what the device shows
+  returns to Auto.
 - Tokens: light on `:root`, dark under `prefers-color-scheme: dark` unless
   `[data-theme="light"]`, and on `[data-theme="dark"]`. Keep both dark
   blocks identical.

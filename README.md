@@ -2,7 +2,7 @@
 
 Portfolio of Jbre (unq0de), a fullstack and app developer. It is live at [jbre.dev](https://jbre.dev).
 
-It is a plain homepage with a few interactions: the name and the email get heavier near the cursor, hovering a project lights up the technologies it uses, each project shows live data from GitHub, there are keyboard shortcuts (press H), and a Light / Dark choice.
+It is a plain homepage with a few interactions: the name and the email get heavier near the cursor, hovering a project lights up the technologies it uses, each project shows live data from GitHub, there are keyboard shortcuts (press H), and an Auto / Light / Dark choice (Auto follows the device).
 
 The live data comes from the public GitHub API, called from the visitor's browser and cached for 30 minutes. No token, no server.
 

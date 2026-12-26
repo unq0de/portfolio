@@ -210,8 +210,8 @@
   .linkish:hover { text-decoration-thickness: 2px; }
   .linkish .key { margin-left: 0.4rem; }
 
-  /* Light / Dark (theme.js): text like the links beside it. The active
-     theme is bold text; the other one is a link-styled button. */
+  /* Auto / Light / Dark (theme.js): text like the links beside it. The active
+     choice is bold text; the others are link-styled buttons. */
   .theme { display: inline-flex; align-items: baseline; }
   .theme__slash { margin-inline: 0.35rem; color: var(--muted); }
   .theme__option {
